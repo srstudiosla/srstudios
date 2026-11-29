@@ -1559,7 +1559,563 @@
         /* emergency mgmt full row + three-up */
         .px-emc .px-art--mosaic{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr;min-height:360px}
         @media(max-width:968px){.px-emc .px-art--mosaic{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;min-height:380px}}
+
+        /* ================= V6 REDESIGN: matcha noir + strawberry glow ================= */
+        :root{--ink:#0e1608;--deep:#17220f;--leaf:#4A5D3A;--mist:#CBD6BE;--rose:#F6B0BB;--cream:#F7EFEA;--font-display:'Anton','Archivo Black',Impact,'Arial Narrow',sans-serif}
+        .site-wrapper{max-width:1320px;padding:0 14px}
+        main{gap:0}
+
+        /* shared dark panel look (home hero, inner heroes, services, popup) */
+        .h6-dark,.v2-hero,.h6,.h6-svc{
+            background:
+                radial-gradient(60% 55% at 80% 14%,rgba(246,176,187,.58),rgba(246,176,187,0) 62%),
+                radial-gradient(55% 60% at 8% 96%,rgba(126,140,105,.55),rgba(126,140,105,0) 66%),
+                radial-gradient(40% 40% at 50% 40%,rgba(203,214,190,.16),rgba(203,214,190,0) 70%),
+                linear-gradient(165deg,#0b1206 0%,#16210e 48%,#243319 100%);
+            color:var(--cream)}
+
+        /* ---------- HOME HERO ---------- */
+        .h6{position:relative;isolation:isolate;overflow:hidden;width:100%;margin-top:14px;border-radius:34px;min-height:clamp(640px,88vh,860px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;padding:clamp(1.6rem,4vw,3.6rem)}
+        .h6-bg{position:absolute;inset:0;z-index:-3}
+        .h6-bg::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='900'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0032 0.0075' numOctaves='3' seed='11'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.85 0 0 0 0 0.9 0 0 0 0 0.8 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23f%29'/%3E%3C/svg%3E") center/cover;opacity:.075;filter:blur(.8px)}
+        .h6-rings{position:absolute;z-index:-2;left:73%;top:36%;width:min(120vw,1180px);transform:translate(-50%,-50%);opacity:.85;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000 25%,transparent 72%);mask-image:radial-gradient(circle,#000 25%,transparent 72%)}
+        .h6-emblem{position:absolute;z-index:-1;left:73%;top:36%;width:clamp(150px,19vw,230px);transform:translate(-50%,-50%);filter:drop-shadow(0 0 60px rgba(246,176,187,.55)) drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+        .h6-grain{position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");opacity:.2;mix-blend-mode:overlay;pointer-events:none}
+        .h6-c{position:absolute;width:20px;height:20px;border:0 solid rgba(247,239,234,.5);pointer-events:none}
+        .h6-c.tl{top:22px;left:22px;border-top-width:1px;border-left-width:1px}.h6-c.tr{top:22px;right:22px;border-top-width:1px;border-right-width:1px}
+        .h6-c.bl{bottom:22px;left:22px;border-bottom-width:1px;border-left-width:1px}.h6-c.br{bottom:22px;right:22px;border-bottom-width:1px;border-right-width:1px}
+        .h6-copy{max-width:760px;text-align:left}
+        .h6-eyebrow{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rose);margin:0 0 1.3rem}
+        .h6 h1{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:clamp(3.3rem,9vw,8.4rem);line-height:.93;letter-spacing:.005em;margin:0 0 1.5rem;color:var(--cream);max-width:none;text-align:left}
+        .h6 h1 em{display:block;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;text-transform:none;letter-spacing:-.01em;font-size:.62em;line-height:1.05;color:var(--rose);margin-top:.18em}
+        .h6-lead{max-width:50ch;font-size:1.02rem;line-height:1.75;color:rgba(247,239,234,.78);margin:0 0 2rem}
+        .h6-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+        .h6-btn{display:inline-flex;align-items:center;padding:1rem 2.1rem;border-radius:999px;font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:transform .25s,background .25s,color .25s,border-color .25s}
+        .h6-btn--solid{background:var(--rose);color:var(--ink)}
+        .h6-btn--solid:hover{transform:translateY(-2px);background:var(--cream)}
+        .h6-btn--line{border:1px solid rgba(247,239,234,.55);color:var(--cream);background:rgba(255,255,255,.05);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+        .h6-btn--line:hover{background:var(--cream);color:var(--ink)}
+        .h6-chips{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;justify-items:end;align-self:end}
+        .h6-chips li{padding:.7rem 1.15rem;border-radius:999px;border:1px solid rgba(247,239,234,.28);background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.82rem;letter-spacing:.04em;color:var(--cream)}
+        .h6-chips b{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;color:var(--rose);margin-right:.55rem}
+
+        /* ---------- TICKER ---------- */
+        .v2-marquee.h6-ticker{margin-top:14px;border:none;border-radius:999px;background:var(--rose);padding:.95rem 0}
+        .h6-ticker .v2-track{gap:2.6rem}
+        .h6-ticker .v2-track span{font-family:var(--font-sans);font-weight:600;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:2.6rem}
+        .h6-ticker .v2-track span::after{content:"\2726";color:var(--leaf);font-size:.8rem;letter-spacing:0}
+        .h6-ticker .v2-track i{color:var(--ink);font-size:.7rem;margin-right:.5rem;letter-spacing:.12em}
+
+        /* ---------- SERVICES ---------- */
+        .h6-svc{position:relative;isolation:isolate;overflow:hidden;width:100%;margin:14px 0 0;border-radius:34px;padding:clamp(3rem,7vw,6rem) clamp(1.4rem,4vw,3.4rem);text-align:center}
+        .h6-svc::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 92% 8%,transparent 0 46px,rgba(247,239,234,.065) 46px 47px)}
+        .h6-svc-head{max-width:760px;margin:0 auto 3rem}
+        .h6-svc .v2-eyebrow{color:var(--rose)}
+        .h6-svc h2{color:var(--cream)}
+        .h6-svc .x-sub{color:rgba(247,239,234,.72);max-width:52ch;margin:1rem auto 0}
+        .h6-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;text-align:left}
+        .h6-card{position:relative;display:flex;flex-direction:column;padding:2rem 1.8rem 1.7rem;border-radius:28px;background:rgba(255,255,255,.06);border:1px solid rgba(247,239,234,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.28);transition:transform .3s,border-color .3s,background .3s}
+        .h6-card:hover{transform:translateY(-6px);border-color:rgba(246,176,187,.6);background:rgba(255,255,255,.09)}
+        .h6-num{position:absolute;top:1.3rem;right:1.6rem;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:2.6rem;line-height:1;color:var(--rose);opacity:.9}
+        .px-ic.h6-ic{width:34px;height:34px;color:var(--rose);margin-bottom:1.6rem}
+        .h6-card h3{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:1.9rem;line-height:1.05;letter-spacing:.01em;margin:0 0 .7rem;color:var(--cream)}
+        .h6-card p{color:rgba(247,239,234,.75);font-size:.92rem;line-height:1.6;margin:0 0 1.2rem}
+        .h6-card ul{list-style:none;padding:0;margin:0 0 1.6rem;display:grid;gap:.6rem}
+        .h6-card li{position:relative;padding-left:1.4rem;font-size:.88rem;color:rgba(247,239,234,.88)}
+        .h6-card li::before{content:"";position:absolute;left:0;top:.62em;width:.7rem;height:1px;background:var(--rose)}
+        .h6-link{margin-top:auto;padding-top:1.1rem;border-top:1px solid rgba(247,239,234,.14);font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);text-decoration:none;display:flex;justify-content:space-between;align-items:center}
+        .h6-link i{font-style:normal;transition:transform .25s}.h6-card:hover .h6-link i{transform:translateX(5px)}
+        .h6-more{display:inline-block;margin-top:2.2rem;font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(247,239,234,.45);padding-bottom:.3rem}
+        .h6-more:hover{color:var(--rose);border-color:var(--rose)}
+
+        /* ---------- TYPE SYSTEM: condensed display + italic serif accent ---------- */
+        .w-section h2,.v2-plans-section h2,.v2-services h2,.about-partners-title-new,.q4 h2,.h6-svc h2{font-family:var(--font-display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1;font-size:clamp(2.4rem,6vw,4.8rem)}
+        .w-section h2 .script-accent,.about-partners-title-new .script-accent,.q4 h2 .script-accent,.h6-svc h2 .script-accent,.v2-hero h1 .script-accent{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;text-transform:none;letter-spacing:-.01em;font-size:.72em}
+        .h6-svc h2 .script-accent,.q4 h2 .script-accent,.v2-hero h1 .script-accent{color:var(--rose)}
+        .w-section h2,.about-partners-title-new{color:var(--ink)}
+        .q4 h2{color:var(--cream)}
+        .q4{border-radius:34px;background:
+            radial-gradient(60% 70% at 85% 0%,rgba(246,176,187,.5),rgba(246,176,187,0) 62%),
+            radial-gradient(50% 60% at 5% 100%,rgba(126,140,105,.5),rgba(126,140,105,0) 66%),
+            linear-gradient(165deg,#0b1206,#1d2b13 55%,#2a3b1f);}
+        .q4-pill{background:rgba(246,176,187,.16)!important;border:1px solid rgba(246,176,187,.5)!important;color:var(--rose)!important}
+        .q4-btn{background:var(--rose)!important;color:var(--ink)!important}
+
+        /* ---------- INNER-PAGE HEROES ---------- */
+        .v2-hero{position:relative;isolation:isolate;overflow:hidden;width:100%;margin-top:14px;border-radius:34px;padding:clamp(4.5rem,9vw,7.5rem) 1.6rem clamp(3.2rem,6vw,5rem)!important;border:none}
+        .v2-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='900'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0032 0.0075' numOctaves='3' seed='11'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.85 0 0 0 0 0.9 0 0 0 0 0.8 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23f%29'/%3E%3C/svg%3E") center/cover;opacity:.045;filter:blur(.8px)}
+        .v2-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 90% 12%,transparent 0 44px,rgba(247,239,234,.06) 44px 45px);pointer-events:none}
+        .v2-hero .v2-eyebrow{color:var(--rose)}
+        .v2-hero h1{font-family:var(--font-display);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.96;font-size:clamp(2.8rem,8vw,6.6rem);max-width:15ch;color:var(--cream)}
+        .v2-hero h1 .script-accent{display:block;margin-top:.12em;line-height:1.05}
+        .v2-hero .v2-lead{color:rgba(247,239,234,.78)}
+        .v2-hero .btn-pill-burgundy,.v2-hero .cs-btn:not(.cs-btn--ghost),.v2-hero .q4-btn{background:var(--rose)!important;color:var(--ink)!important}
+        .v2-hero .btn-pill-burgundy:hover,.v2-hero .cs-btn:not(.cs-btn--ghost):hover{background:var(--cream)!important}
+        .v2-hero .cs-btn--ghost,.v2-hero .v2-btn-ghost{background:rgba(255,255,255,.05);color:var(--cream)!important;border:1px solid rgba(247,239,234,.55)}
+        .v2-hero .cs-btn--ghost:hover,.v2-hero .v2-btn-ghost:hover{background:var(--cream);color:var(--ink)!important}
+        .v2-hero .cs-proof li{background:rgba(255,255,255,.07);border:1px solid rgba(247,239,234,.22);color:var(--cream)}
+        .v2-hero .x-sub,.v2-hero p{color:rgba(247,239,234,.78)}
+        .v2-hero .v2-eyebrow{color:var(--rose)}
+
+
+        /* about hero + consultation banner + contact card heading */
+        .about-us-hero-new,.about-consultation-banner{position:relative;isolation:isolate;overflow:hidden;width:100%;margin-top:14px;border-radius:34px!important;border:none;color:var(--cream);
+            background:radial-gradient(60% 55% at 80% 14%,rgba(246,176,187,.55),rgba(246,176,187,0) 62%),radial-gradient(55% 60% at 8% 96%,rgba(126,140,105,.55),rgba(126,140,105,0) 66%),linear-gradient(165deg,#0b1206 0%,#16210e 48%,#243319 100%)!important}
+        .about-us-hero-new{min-height:320px;display:flex;align-items:center;justify-content:center;padding:4rem 1.5rem}
+        .about-us-hero-new::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 90% 12%,transparent 0 44px,rgba(247,239,234,.06) 44px 45px)}
+        .about-us-hero-new h1{font-family:var(--font-display)!important;font-weight:400;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(3rem,9vw,7rem);color:var(--cream)}
+        .about-consultation-banner .consultation-tagline{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;color:var(--rose)}
+        .about-consultation-banner .consultation-headline{font-family:var(--font-display);text-transform:uppercase;font-weight:400;color:var(--cream)}
+        .ct-wrap h2{font-size:clamp(2rem,4vw,3rem)}
+        /* ---------- HEADER + POPUP ---------- */
+        header{background:rgba(247,239,234,.78)}
+        .tab-btn.active{background:var(--ink);color:var(--cream)}
+        .sr-popup{background:rgba(8,12,5,.78)}
+        .sr-popup-card{background:
+            radial-gradient(70% 60% at 85% 0%,rgba(246,176,187,.5),rgba(246,176,187,0) 65%),
+            linear-gradient(165deg,#0b1206,#1d2b13 60%,#2a3b1f);color:var(--cream);border:1px solid rgba(247,239,234,.18)}
+        .sr-popup-card .stars{color:var(--rose)}
+        .sr-popup-card h2{font-family:var(--font-display);text-transform:uppercase;font-weight:400;font-size:3rem;line-height:1;color:var(--cream)}
+        .sr-popup-card h2 .script-accent{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;text-transform:none;color:var(--rose)!important;font-size:.8em}
+        .sr-popup-card p{color:rgba(247,239,234,.8)}
+        .sr-popup-actions .btn-pill-burgundy{background:var(--rose)!important;color:var(--ink)!important}
+        .sr-popup-close{border-color:rgba(247,239,234,.35);color:var(--cream)}
+        .sr-popup-close:hover{background:rgba(255,255,255,.12)}
+
+        @media(max-width:900px){
+            .h6{grid-template-columns:1fr;min-height:0;padding-top:clamp(19rem,72vw,25rem)}
+            .h6-emblem{left:50%;top:21%}.h6-rings{left:50%;top:21%}
+            .h6-chips{justify-items:start;grid-auto-flow:row}
+            .h6-cards{grid-template-columns:1fr}
+        }
+
+        /* ================= V7: SEED-STYLE HEADER + HERO ================= */
+        :root{--baby-pink:#F8C8D4;--baby-pink-hover:#FCDCE4;--sx-display:'Advercase','Times New Roman',Times,serif}
+        html,body{overflow-x:clip}
+        header{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:clamp(1rem,3vw,2.6rem);padding:1rem clamp(1.1rem,4vw,3.5rem)!important;background:rgba(247,239,234,.92);transition:background .25s,color .25s,box-shadow .25s}
+        .global-brand-header{flex:0 0 auto}
+        .global-brand-logo{font-family:var(--sx-display)!important;font-size:1.75rem!important;font-weight:400!important;letter-spacing:-.01em;color:var(--ink);transition:color .25s}
+        .global-brand-logo span{font-family:inherit!important;font-style:normal!important;font-size:inherit!important;margin-left:.22rem!important}
+        header .nav-tabs{flex-wrap:nowrap;gap:.1rem;margin:0;justify-content:flex-start}
+        header .tab-btn{font-size:.88rem;padding:.45rem .8rem;border-radius:999px;opacity:.78;color:var(--ink);transition:color .25s,opacity .25s;white-space:nowrap}
+        header .tab-btn:hover{background:transparent;opacity:1}
+        header .tab-btn.active{background:transparent!important;color:var(--ink);opacity:1;box-shadow:inset 0 -2px 0 var(--baby-pink)}
+        .sx-hcta{margin-left:auto;flex:0 0 auto;padding:.6rem 1.25rem;border-radius:999px;background:var(--baby-pink);color:#2b1a1f;font-size:.85rem;font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
+        .sx-hcta:hover{background:var(--baby-pink-hover);transform:translateY(-1px)}
+        /* on the home page the header floats over the hero until you scroll past it */
+        body:has(#tab-home.active) header{position:fixed;top:0;left:0;right:0;border-bottom-color:transparent}
+        body:has(#tab-home.active) header:not(.scrolled){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+        body:has(#tab-home.active) header:not(.scrolled) .global-brand-logo,
+        body:has(#tab-home.active) header:not(.scrolled) .tab-btn{color:#fff}
+        body:has(#tab-home.active) header:not(.scrolled) .tab-btn{opacity:.9}
+        body:has(#tab-home.active) header.scrolled{box-shadow:0 8px 30px rgba(31,42,25,.08)}
+        .sx-hero{align-self:flex-start;position:relative;isolation:isolate;overflow:hidden;width:100vw;margin:0 0 0 calc(50% - 50vw);min-height:min(92vh,840px);display:flex;align-items:center;padding:8rem clamp(1.4rem,6vw,6.5rem) 5rem;color:#fff;
+            background:
+                linear-gradient(90deg,rgba(20,13,8,.6) 0%,rgba(20,13,8,.24) 46%,rgba(20,13,8,0) 72%),
+                url('hero.jpg') center/cover no-repeat,
+                radial-gradient(55% 70% at 78% 42%,rgba(248,200,212,.55),rgba(248,200,212,0) 66%),
+                linear-gradient(150deg,#26331c 0%,#4a5d3a 55%,#8a6a5c 100%)}
+        .sx-copy{max-width:34rem;display:grid;justify-items:start;gap:1.1rem}
+        .sx-badge{display:inline-block;padding:.28rem .7rem;border-radius:7px;background:var(--baby-pink);color:#3a1f27;font-size:.74rem;font-weight:600;letter-spacing:.02em}
+        .sx-hero h1{font-family:var(--sx-display);font-weight:400;font-size:clamp(2.7rem,5.4vw,4.6rem);line-height:1.06;letter-spacing:-.015em;margin:0;color:#fff;text-align:left;max-width:none;text-wrap:balance}
+        .sx-hero p{margin:0;max-width:40ch;font-size:1.06rem;line-height:1.5;color:rgba(255,255,255,.94);text-align:left}
+        .sx-cta{display:inline-flex;align-items:center;margin-top:.9rem;padding:1.05rem 2.2rem;border-radius:999px;background:var(--baby-pink);color:#2b1a1f;font-size:1rem;font-weight:500;text-decoration:none;transition:background .2s,transform .2s}
+        .sx-cta:hover{background:var(--baby-pink-hover);transform:translateY(-2px)}
+        @media(max-width:900px){
+            header{flex-wrap:wrap!important;gap:.4rem 1rem!important;padding:.8rem 1rem!important}
+            header .nav-tabs{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none}
+            header .nav-tabs::-webkit-scrollbar{display:none}
+            .sx-hcta{padding:.5rem 1rem;font-size:.8rem}
+            .sx-hero{min-height:680px;align-items:flex-end;padding:9rem 1.3rem 3.2rem;background:linear-gradient(0deg,rgba(20,13,8,.68) 0%,rgba(20,13,8,.25) 55%,rgba(20,13,8,.1) 100%),url('hero.jpg') center/cover no-repeat,radial-gradient(70% 60% at 70% 30%,rgba(248,200,212,.5),rgba(248,200,212,0) 66%),linear-gradient(150deg,#26331c,#4a5d3a 55%,#8a6a5c)}
+        }
+
+        /* ================= V8: TICKER, WHO WE ARE, STRIP, NUMBERS ================= */
+        .v2-marquee.h6-ticker{background:#fff;border:1px solid rgba(31,42,25,.12);border-radius:0;margin-top:0;padding:1.05rem 0}
+        .h6-ticker .v2-track{gap:2.2rem;align-items:center}
+        .h6-ticker .v2-track span::after{content:"";display:none}
+        .h6-ticker .v2-track .tk-ind{font-family:var(--font-sans);font-weight:600;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:2.2rem}
+        .h6-ticker .tk-ind::after{content:"";display:inline-block!important;width:5px;height:5px;border-radius:50%;background:var(--baby-pink)}
+        .h6-ticker .v2-track .tk-rev{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:.98rem;text-transform:none;letter-spacing:0;color:var(--ink);display:inline-flex;align-items:baseline;gap:.55rem}
+        .h6-ticker .tk-rev i{color:#E58AA0;font-size:.7rem;letter-spacing:.1em;margin:0}
+        .h6-ticker .tk-rev b{font-family:var(--font-sans);font-style:normal;font-weight:600;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+        .sx-about{width:100%;padding:clamp(3.2rem,7vw,6rem) clamp(0rem,1vw,.6rem) 1rem;display:grid;gap:1.6rem}
+        .sx-tag{display:flex;align-items:center;gap:.6rem;margin:0;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+        .sx-tag i{display:none}
+        .sx-statement{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end}
+        .sx-statement h2{font-family:var(--font-sans);font-weight:500;font-size:clamp(1.9rem,3.8vw,3.2rem);line-height:1.14;letter-spacing:-.02em;margin:0;max-width:22em;text-transform:none;color:var(--ink);text-align:left}
+        .sx-statement h2 span{color:#9aa190}
+        .sx-more{font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap;padding-bottom:.4rem;border-bottom:1px solid transparent}
+        .sx-more:hover{border-color:var(--ink)}
+        .sx-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:.6rem}
+        .sx-card{position:relative;display:block;aspect-ratio:3/4;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;background:linear-gradient(150deg,#26331c,#4a5d3a)}
+        .sx-card.c2{background:linear-gradient(150deg,#d98ea0,#f6b0bb)}
+        .sx-card.c3{background:linear-gradient(150deg,#6f805c,#cbd6be)}
+        .sx-card.c4{background:linear-gradient(150deg,#1a2412,#3d4f2e)}
+        .sx-card::before{content:attr(data-initials);position:absolute;inset:0;display:grid;place-items:center;font-family:var(--sx-display);font-size:5rem;color:rgba(255,255,255,.22);z-index:-1}
+        .sx-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s;z-index:-1}
+        .sx-card.c4 img{object-position:left center}
+        .sx-card:hover img{transform:scale(1.05)}
+        .sx-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,20,10,.78) 0%,rgba(14,20,10,.2) 45%,rgba(14,20,10,0) 70%);z-index:-1}
+        .sx-cap{position:absolute;left:0;right:0;bottom:0;padding:1.2rem;display:grid;gap:.35rem}
+        .sx-cap span{justify-self:start;padding:.22rem .6rem;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+        .sx-cap h3{font-family:var(--sx-display);font-weight:400;font-size:1.45rem;line-height:1.1;margin:0;color:#fff}
+        .sx-cap p{margin:0;font-size:.82rem;line-height:1.4;color:rgba(255,255,255,.85)}
+        .sx-all{justify-self:end;font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:.3rem}
+        .sx-tag2{margin-top:2.6rem}
+        .sx-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem 2rem}
+        .sx-stat{border-top:1px dotted rgba(31,42,25,.45);padding-top:1.1rem;display:grid;gap:.5rem;align-content:start}
+        .sx-stat b{font-family:var(--font-sans);font-weight:300;font-size:clamp(2.6rem,5vw,4rem);line-height:1;letter-spacing:-.03em;color:var(--ink)}
+        .sx-stat h4{margin:.4rem 0 0;font-size:.95rem;font-weight:600}
+        .sx-stat p{margin:0;font-size:.85rem;color:var(--muted);line-height:1.5;max-width:26ch}
+        .sx-indlabel{margin:2.2rem 0 0;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+        .sx-inds{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+        .sx-inds li{padding:.5rem 1rem;border:1px solid rgba(31,42,25,.2);border-radius:999px;font-size:.85rem;background:#fff}
+        @media(max-width:900px){
+            .sx-statement{grid-template-columns:minmax(0,1fr)}
+            .sx-strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-1rem;padding-right:1rem}
+            .sx-strip::-webkit-scrollbar{display:none}
+            .sx-card{scroll-snap-align:start}
+            .sx-nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 1.2rem}
+        }
+
+        /* ================= V9: TWO FEATURED PANELS ================= */
+        .sx-duo{width:100%;padding:3.2rem 0 1rem;display:grid;gap:1.4rem}
+        .sx-duo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+        .sx-panel{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1/1;border-radius:20px;display:grid;place-items:center;text-align:center;color:#fff;padding:2rem}
+        .sx-panel.p1{background:linear-gradient(0deg,rgba(14,20,10,.38),rgba(14,20,10,.18)),url('raptor-emails.png') center/cover no-repeat,url('work-raptor-supplements.png') center/cover no-repeat,linear-gradient(150deg,#c97b8e,#f6b0bb 55%,#e7c2c8)}
+        .sx-panel.p2{background:linear-gradient(0deg,rgba(14,20,10,.38),rgba(14,20,10,.18)),url('logistics-site.png') center/cover no-repeat,url('work-logistics.png') center/cover no-repeat,linear-gradient(150deg,#1d2a14,#4a5d3a 60%,#7e8c69)}
+        .sx-vert{position:absolute;left:1.4rem;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.9);display:flex;align-items:center;gap:.7rem}
+        .sx-vert::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;display:block}
+        .sx-pc{display:grid;justify-items:center;gap:1rem;max-width:26rem}
+        .sx-pc h3{font-family:var(--font-sans);font-weight:500;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.1;letter-spacing:-.015em;margin:0;color:#fff}
+        .sx-pc p{margin:0;font-size:1rem;line-height:1.5;color:rgba(255,255,255,.94)}
+        .sx-learn{margin-top:.8rem;display:inline-flex;padding:.95rem 2rem;border-radius:999px;background:#fff;color:var(--ink);font-size:.98rem;font-weight:500;text-decoration:none;transition:transform .2s,background .2s}
+        .sx-learn:hover{transform:translateY(-2px);background:var(--baby-pink)}
+        @media(max-width:820px){.sx-duo-grid{grid-template-columns:minmax(0,1fr)}.sx-panel{aspect-ratio:4/5}}
+
+        /* ================= V10: SERVICES SLIDE ================= */
+        .sv-slide{position:relative;isolation:isolate;overflow:hidden;width:100%;margin:14px 0 0;border-radius:20px;color:#fff;padding:clamp(1.6rem,4vw,3.2rem) clamp(1.4rem,4vw,3.4rem) clamp(4rem,6vw,5rem);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"head side" "tiles side";gap:1.6rem clamp(2rem,6vw,5rem);min-height:clamp(620px,52vw,720px);
+            background:linear-gradient(90deg,rgba(15,9,8,.55) 0%,rgba(15,9,8,.72) 100%),url('services-bg.jpg') center/cover no-repeat,radial-gradient(55% 60% at 85% 20%,rgba(246,176,187,.3),rgba(246,176,187,0) 65%),linear-gradient(150deg,#14200d,#2c3a21 55%,#3a2a26)}
+        .sv-slide h2{grid-area:head;font-family:var(--font-sans);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.12;letter-spacing:-.015em;margin:0;text-transform:none;color:#fff;text-align:left;max-width:14em}
+        .sv-tiles{grid-area:tiles;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-self:center}
+        .sv{position:relative;margin:0;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:linear-gradient(150deg,#4a5d3a,#1d2a14)}
+        .sv.t1{background:linear-gradient(0deg,rgba(0,0,0,.25),rgba(0,0,0,0)),url('svc-ads.jpg') center/cover no-repeat,linear-gradient(150deg,#c97b8e,#f6b0bb 60%,#e8b9c0)}
+        .sv.t2{background:linear-gradient(0deg,rgba(0,0,0,.25),rgba(0,0,0,0)),url('svc-email.jpg') center/cover no-repeat,url('raptor-emails.png') center/cover no-repeat,url('work-raptor-supplements.png') center/cover no-repeat,linear-gradient(150deg,#7e8c69,#cbd6be)}
+        .sv.t3{background:linear-gradient(0deg,rgba(0,0,0,.25),rgba(0,0,0,0)),url('svc-web.jpg') center/cover no-repeat,url('logistics-site.png') center/cover no-repeat,url('work-logistics.png') center/cover no-repeat,linear-gradient(150deg,#26331c,#4a5d3a)}
+        .sv span{position:absolute;left:.8rem;bottom:.8rem;padding:.25rem .65rem;border-radius:999px;background:rgba(0,0,0,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+        .sv-stat{grid-area:stat;display:grid;gap:.6rem;align-self:end;max-width:24rem}
+        .sv-stat b{font-family:var(--font-sans);font-weight:300;font-size:clamp(4.2rem,9vw,7rem);line-height:.9;letter-spacing:-.04em}
+        .sv-stat p{margin:0;font-size:.82rem;line-height:1.45;color:rgba(255,255,255,.8)}
+        .sv-side{grid-area:side;align-self:center;display:grid;gap:2rem}
+        .sv-list{list-style:none;margin:0;padding:0;display:grid;gap:1.7rem}
+        .sv-list li{position:relative;padding-left:1.7rem;font-size:.95rem;line-height:1.5;color:rgba(255,255,255,.82)}
+        .sv-list li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:#fff}
+        .sv-list b{color:#fff;font-weight:600}
+        .sv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;padding-left:1.7rem}
+        .sv-actions .sx-cta{margin:0;padding:.9rem 1.8rem;font-size:.92rem}
+        .sv-more{font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:.25rem}
+        .sv-more:hover{border-color:#fff}
+        .sv-logo{position:absolute;right:clamp(1.4rem,3vw,2.4rem);bottom:clamp(1.1rem,2.4vw,1.8rem);font-family:var(--sx-display);font-size:1.6rem;letter-spacing:-.01em;color:#fff;opacity:.95}
+        @media(max-width:900px){
+            .sv-slide{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "tiles" "side";min-height:0;padding-bottom:4.6rem}
+            .sv-stat{align-self:start}
+        }
+
+        /* ================= V11: REVIEW TILES ================= */
+        .sv.rv,.sv.t1,.sv.t2,.sv.t3{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);aspect-ratio:auto;min-height:15rem;display:flex;flex-direction:column;gap:.7rem;padding:1.1rem 1rem;border-radius:10px}
+        .rv-stars{position:static!important;background:none!important;backdrop-filter:none!important;padding:0!important;color:#F8C8D4;font-size:.7rem!important;letter-spacing:.14em!important}
+        .sv.rv blockquote{margin:0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:.98rem;line-height:1.45;color:#fff}
+        .sv.rv figcaption{margin-top:auto;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+        #tab-home{padding-bottom:14px}
+
+/* V12 footer (Arrae-style, blush) */
+footer.sx-foot{background:#F5D2D6;border-top:0;color:var(--ink);padding:clamp(2.5rem,5vw,4rem) 0 1.5rem;position:relative;z-index:2}
+.sx-foot *{box-sizing:border-box}
+.sx-foot-in{max-width:1280px;margin:0 auto;padding:0 clamp(1.25rem,5vw,4rem)}
+.sx-foot-top,.sx-foot-bot{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:1.5rem 2rem}
+.sx-foot-logo{grid-column:1;font-family:var(--sx-display);font-size:clamp(2.4rem,4vw,3.4rem);line-height:1;color:var(--ink);text-decoration:none;letter-spacing:-.01em;align-self:start}
+.sx-foot-col{display:flex;flex-direction:column;gap:.85rem;min-width:0}
+.sx-foot-col h5{margin:0 0 .35rem;font:600 .767rem/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.sx-foot-col a,.sx-foot-col span{white-space:nowrap;font:400 .867rem/1.3 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.sx-foot-col a:hover{text-decoration:underline;text-underline-offset:3px}
+.sx-foot-bot{margin-top:clamp(2.5rem,5vw,4rem);align-items:start}
+.sx-foot-h{grid-column:1 / span 3;max-width:30rem;margin:0;font-family:var(--sx-display);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1.08;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.sx-foot-h em{font-family:'Fraunces','Times New Roman',serif;font-style:italic;font-weight:500}
+.sx-foot-formwrap{grid-column:4 / span 2;min-width:0}
+.sx-foot-form{border:1px solid var(--ink);border-radius:0;padding:1.4rem 1.6rem 1.6rem;display:flex;flex-direction:column;gap:.35rem}
+.sx-foot-form input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:.95rem 0 .7rem;font:500 .95rem 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);outline:0}
+.sx-foot-form input::placeholder{color:var(--ink);opacity:1}
+.sx-foot-form input:focus-visible{border-bottom-width:2px;padding-bottom:calc(.7rem - 1px)}
+.sx-foot-form button{align-self:flex-start;margin-top:1.1rem;padding:.75rem 1.5rem;border-radius:999px;border:0;background:var(--ink);color:var(--cream);font:600 .78rem 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .2s,background .2s}
+.sx-foot-form button:hover,.sx-foot-form button:focus-visible{background:var(--cream);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);transform:translateY(-1px)}
+.sx-foot-fine{margin:1rem 0 0;font:400 .78rem/1.5 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);max-width:34rem}
+.sx-foot-fine a{color:var(--ink);text-decoration:underline}
+.sx-foot-base{margin-top:clamp(2rem,4vw,3rem);padding-top:1.1rem;border-top:1px solid rgba(14,22,8,.25);font:400 .8rem 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink)}
+.sx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:960px){
+ .sx-foot-top{grid-template-columns:repeat(2,1fr)}
+ .sx-foot-logo{grid-column:1 / -1;margin-bottom:.5rem}
+ .sx-foot-col[aria-label="Contact"]{grid-column:1 / -1}
+ .sx-foot-bot{grid-template-columns:1fr}
+ .sx-foot-h,.sx-foot-formwrap{grid-column:1}
+}
+
+/* V12b industries ticker */
+.sx-inds-tk{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.sx-inds-tk .sx-inds{flex-wrap:nowrap;width:max-content;gap:.6rem;padding-right:.6rem;animation:sxInds 36s linear infinite}
+.sx-inds-tk .sx-inds li{white-space:nowrap;flex:0 0 auto}
+.sx-inds-tk:hover .sx-inds{animation-play-state:paused}
+@keyframes sxInds{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.sx-inds-tk .sx-inds{animation:none}.sx-inds-tk{overflow-x:auto}}
+
+/* V12c stars */
+.sx-stars{display:inline-block;margin:0 0 0 .7rem;vertical-align:baseline;font-family:var(--font-sans);font-weight:400;font-size:.8rem;letter-spacing:.18em;line-height:1;color:var(--leaf)}
+
+/* V12d industries band */
+.sx-inds-tk{background:var(--rose);border-radius:0;padding:.95rem 0;-webkit-mask-image:none;mask-image:none}
+.sx-inds-tk .sx-inds{gap:0;padding-right:0}
+.sx-inds-tk .sx-inds li{padding:0;border:0;border-radius:0;background:transparent;display:inline-flex;align-items:center;font:600 .74rem var(--font-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
+.sx-inds-tk .sx-inds li::after{content:"\2726";color:var(--leaf);font-size:.8rem;letter-spacing:0;margin:0 1.6rem}
+
+/* V12e popup headline matches hero */
+.sr-popup-card h2,.sr-popup-card h2 .script-accent{font-family:var(--sx-display)!important;font-weight:400!important;font-style:normal!important;text-transform:none!important;letter-spacing:-.015em;color:#fff!important}
+.sr-popup-card h2{font-size:clamp(2.3rem,6vw,3.1rem);line-height:1.06;text-wrap:balance}
+.sr-popup-card h2 .script-accent{font-size:1em!important}
+
+/* V12f footer headline bottom-left */
+@media(min-width:961px){.sx-foot-h{align-self:end;margin-bottom:-.2rem}.sx-foot-base{margin-top:1.6rem}}
+
+/* V12g cream about section (full bleed) */
+.sx-about{background:var(--cream);box-shadow:0 0 0 100vmax var(--cream);clip-path:inset(0 -100vmax);padding-bottom:clamp(3rem,6vw,5rem)}
+
+/* V12h space above footer */
+#tab-home .sv-slide{margin-bottom:4pt}
+
+/* V12i full-bleed services slide + industries band */
+#tab-home .sv-slide{align-self:flex-start;width:100vw;max-width:none;margin:14px 0 0 calc(50% - 50vw);border-radius:0;padding-left:clamp(1.4rem,6vw,6.5rem);padding-right:clamp(1.4rem,6vw,6.5rem)}
+#tab-home .sv-slide .sv-logo{right:clamp(1.4rem,6vw,6.5rem)}
+.sx-inds-tk{width:100vw;margin-left:calc(50% - 50vw);border-radius:0}
+@media(max-width:960px){#tab-home .sv-slide{padding-left:1.4rem;padding-right:1.4rem}#tab-home .sv-slide .sv-logo{right:1.4rem}}
+
+/* ===== V13: inner pages match the new homepage ===== */
+#tab-home .v2-marquee.h6-ticker{align-self:flex-start;width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);border:0;border-radius:0}
+
+/* hero band on every inner page */
+.tab-panel:not(#tab-home) .v2-hero{align-self:flex-start;width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);border:0;border-radius:0;text-align:left;display:grid;justify-items:start;gap:1.1rem;color:#fff;
+ padding:clamp(4.2rem,8vw,6.8rem) clamp(1.4rem,6vw,6.5rem) clamp(3rem,5vw,4.4rem)!important;
+ background:linear-gradient(90deg,rgba(15,9,8,.5) 0%,rgba(15,9,8,.1) 70%),radial-gradient(55% 80% at 82% 40%,rgba(248,200,212,.5),rgba(248,200,212,0) 66%),linear-gradient(150deg,#26331c 0%,#4a5d3a 55%,#8a6a5c 100%)}
+.tab-panel:not(#tab-home) .v2-hero::before,.tab-panel:not(#tab-home) .v2-hero::after{display:none}
+.tab-panel:not(#tab-home) .v2-hero h1{font-family:var(--sx-display);font-weight:400;text-transform:none;font-size:clamp(2.5rem,5.2vw,4.3rem);line-height:1.06;letter-spacing:-.015em;color:#fff;max-width:15em;margin:0;text-align:left;text-wrap:balance}
+.tab-panel:not(#tab-home) .v2-hero h1 .script-accent{font-family:inherit;font-style:normal;font-weight:inherit;font-size:1em;color:rgba(255,255,255,.62)}
+.tab-panel:not(#tab-home) .v2-hero .v2-lead{max-width:46ch;margin:0;text-align:left;color:rgba(255,255,255,.92);font-size:1.06rem;line-height:1.5;font-weight:400}
+.tab-panel:not(#tab-home) .v2-hero .v2-eyebrow{margin:0;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--baby-pink)}
+.tab-panel:not(#tab-home) .v2-hero .cs-btn,.tab-panel:not(#tab-home) .v2-hero .cs-btn--hero{background:var(--baby-pink);color:#2b1a1f!important;border-radius:999px;font-size:.95rem;letter-spacing:0;text-transform:none;font-weight:500;padding:1rem 2rem;margin-top:.4rem}
+.tab-panel:not(#tab-home) .v2-hero .cs-btn:hover{background:var(--baby-pink-hover)}
+.tab-panel:not(#tab-home) .v2-hero .cs-proof{justify-content:flex-start}
+
+/* sections */
+.tab-panel:not(#tab-home) .w-section{align-items:flex-start;text-align:left;padding:clamp(2.6rem,5vw,4.2rem) 0}
+.tab-panel:not(#tab-home) .w-section:has(> .q4){padding-bottom:0}
+.tab-panel:not(#tab-home) .sx-tag{margin:0}
+.tab-panel:not(#tab-home) .w-section h2,.tab-panel:not(#tab-home) .m-headline,.tab-panel:not(#tab-home) .about-partners-title-new,.tab-panel:not(#tab-home) .sustainability-title-new{font-family:var(--font-sans);font-weight:400;text-transform:none;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.1;letter-spacing:-.02em;color:var(--ink);text-align:left;margin:0;max-width:20em;text-wrap:balance}
+.tab-panel:not(#tab-home) .w-section h2 .script-accent,.tab-panel:not(#tab-home) .m-headline .script-accent,.tab-panel:not(#tab-home) .about-partners-title-new .script-accent{font-family:inherit;font-style:normal;font-weight:inherit;font-size:1em;color:rgba(14,22,8,.4)}
+.tab-panel:not(#tab-home) .x-sub,.tab-panel:not(#tab-home) .w-section>p{margin:0;text-align:left;max-width:58ch;color:#4d5842;font-weight:400}
+.tab-panel:not(#tab-home) .m-section,.tab-panel:not(#tab-home) .about-partners-section-new,.tab-panel:not(#tab-home) .about-sustainability-split-new{width:100%;max-width:none;text-align:left;align-items:flex-start;padding:clamp(2.6rem,5vw,4.2rem) 0}
+.tab-panel:not(#tab-home) .m-section{display:flex;flex-direction:column;gap:1.6rem}
+.tab-panel:not(#tab-home) .m-story-text p,.tab-panel:not(#tab-home) .m-pillar p{color:#4d5842;font-weight:400;font-size:.95rem;line-height:1.65}
+.tab-panel:not(#tab-home) .about-sustainability-split-new{display:grid;grid-template-columns:1fr 1fr;gap:2rem;border:0;align-items:center}
+.tab-panel:not(#tab-home) .sustainability-left-new{display:grid;gap:1rem;justify-items:start;padding:0}
+.tab-panel:not(#tab-home) .horizontal-tag-red{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.tab-panel:not(#tab-home) .sustainability-desc-new{color:#4d5842;max-width:46ch;line-height:1.65}
+.tab-panel:not(#tab-home) .sustainability-right-new img{border-radius:20px;width:100%;height:auto}
+.tab-panel:not(#tab-home) .about-partners-section-new{display:flex;flex-direction:column;gap:1.6rem;border:0}
+.tab-panel:not(#tab-home) .partners-cards-grid{width:100%}
+
+/* cards: flat white, soft border, 20px radius like the home cards */
+.tab-panel:not(#tab-home) :is(.cs-card,.m-pillar,.px-card,.partner-card,.ct-card,.ct-form,.cs-fit-card,.w-card,.lg,.cs-faq details,.cs-step){border-radius:20px;background:#fff;border:1px solid rgba(31,42,25,.1);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;transform:none}
+.tab-panel:not(#tab-home) :is(.cs-card,.m-pillar):hover{transform:none;box-shadow:none}
+.tab-panel:not(#tab-home) :is(.cs-card h3,.m-pillar h3,.px-cap h3,.ct-card h3,.cs-step h3){font-family:var(--font-sans);font-weight:500;letter-spacing:-.01em}
+.tab-panel:not(#tab-home) :is(.cs-card.cs-feat,.m-pillar:nth-child(2),.ct-card--dark){background:#1b1d15;color:#fff;border-color:transparent}
+.tab-panel:not(#tab-home) :is(.cs-card.cs-feat,.ct-card--dark) :is(h3,p,li,span,b){color:#fff}
+.tab-panel:not(#tab-home) .m-pillar:nth-child(2) :is(h3,p){color:#fff}
+.tab-panel:not(#tab-home) .m-glass{border-radius:20px;background:#fff;border:1px solid rgba(31,42,25,.1);box-shadow:none;backdrop-filter:none}
+.tab-panel:not(#tab-home) .cs-fit-card.cs-fit-no{background:var(--baby-pink)}
+.tab-panel:not(#tab-home) .cs-btn{background:var(--ink);color:var(--cream)!important;border-radius:999px;font-size:.78rem;letter-spacing:.08em}
+.tab-panel:not(#tab-home) .cs-btn:hover{background:#2a3320}
+.tab-panel:not(#tab-home) :is(.cs-feat,.ct-card--dark) .cs-btn,.tab-panel:not(#tab-home) .ct-pink{background:var(--baby-pink);color:#2b1a1f!important}
+.tab-panel:not(#tab-home) .btn-pill-burgundy{background:var(--ink);color:var(--cream);border-radius:999px}
+.tab-panel:not(#tab-home) .w-chip,.tab-panel:not(#tab-home) .cs-tag{border-radius:999px}
+.sx-strip3{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+
+/* closing band: full-bleed dark, like the services slide */
+.tab-panel:not(#tab-home) .q4{align-self:flex-start;display:grid;justify-items:start;gap:1rem;width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);border-radius:0;text-align:left;color:#fff;
+ padding:clamp(3.4rem,7vw,5.5rem) clamp(1.4rem,6vw,6.5rem);
+ background:linear-gradient(90deg,rgba(15,9,8,.55) 0%,rgba(15,9,8,.72) 100%),radial-gradient(55% 60% at 85% 20%,rgba(246,176,187,.3),rgba(246,176,187,0) 65%),linear-gradient(150deg,#14200d,#2c3a21 55%,#3a2a26)}
+.tab-panel:not(#tab-home) .q4::before,.tab-panel:not(#tab-home) .q4::after{display:none}
+.tab-panel:not(#tab-home) .q4 h2{color:#fff;font-size:clamp(2rem,4vw,3.2rem);margin:0;max-width:16em}
+.tab-panel:not(#tab-home) .q4 h2 .script-accent{color:rgba(255,255,255,.55)}
+.tab-panel:not(#tab-home) .q4 p{margin:0;text-align:left;color:rgba(255,255,255,.85);max-width:46ch;line-height:1.55}
+.tab-panel:not(#tab-home) .q4-pill{padding:0;border:0;background:none;color:var(--baby-pink);font-size:.7rem;font-weight:600;letter-spacing:.16em}
+.tab-panel:not(#tab-home) .q4-cta{justify-content:flex-start;align-items:center;gap:1.6rem;margin-top:.6rem}
+.tab-panel:not(#tab-home) .q4-btn{background:var(--baby-pink);color:#2b1a1f;font-size:.95rem;letter-spacing:0;text-transform:none;font-weight:500;padding:1rem 2.1rem}
+.tab-panel:not(#tab-home) .q4-btn:hover{background:var(--baby-pink-hover)}
+.tab-panel:not(#tab-home) .q4-ghost{padding:0 0 .25rem;border:0;border-bottom:1px solid rgba(255,255,255,.7);border-radius:0;background:none;color:#fff;font-size:.72rem;letter-spacing:.14em}
+
+/* legal text */
+.tab-panel:not(#tab-home) .lg{max-width:760px;padding:2rem}
+.tab-panel:not(#tab-home) .lg h2{font-size:1.4rem;margin:1.6rem 0 .5rem}
+
+@media(max-width:960px){
+ .sx-strip3{grid-template-columns:1fr}
+ .tab-panel:not(#tab-home) .about-sustainability-split-new{grid-template-columns:1fr}
+ .tab-panel:not(#tab-home) .v2-hero,.tab-panel:not(#tab-home) .q4{padding-left:1.4rem;padding-right:1.4rem}
+}
+
+/* ===== V13b: apparel panel + inner-page polish ===== */
+.sx-panel.p3{grid-column:1 / -1;aspect-ratio:21/9;background:linear-gradient(0deg,rgba(14,20,10,.66),rgba(14,20,10,.6)),url('ryza-site.jpg') center/cover no-repeat,linear-gradient(150deg,#1d2a14,#4a5d3a 60%,#8a6a5c)}
+@media(max-width:820px){.sx-panel.p3{aspect-ratio:4/5}}
+.sx-card.c4 img{object-position:center}
+
+/* about: sustainability block + buttons */
+.tab-panel:not(#tab-home) .sustainability-left-new{padding:0!important;margin:0!important}
+.tab-panel:not(#tab-home) .sustainability-title-new{font-style:normal!important}
+.tab-panel:not(#tab-home) .about-sustainability-split-new:not(:has(img)){grid-template-columns:1fr}
+.tab-panel:not(#tab-home) .sustainability-right-new:not(:has(img)){display:none}
+.tab-panel:not(#tab-home) .btn-pill-burgundy{background:var(--ink)!important;color:var(--cream)!important;border-radius:999px;font-size:.78rem;letter-spacing:.08em}
+.tab-panel:not(#tab-home) .btn-pill-burgundy:hover{background:#2a3320!important}
+
+/* q4 label, price flag */
+.tab-panel:not(#tab-home) .q4-pill{padding:0!important;border:0!important;background:none!important;color:var(--baby-pink)!important;font-size:.7rem;font-weight:600;letter-spacing:.16em;margin:0!important}
+.tab-panel:not(#tab-home) .cs-feat .cs-flag{background:var(--baby-pink);color:#2b1a1f!important}
+
+/* partnerships service rows + faq + contact inputs */
+.tab-panel:not(#tab-home) .v2-svc{border-radius:20px;background:#fff;border:1px solid rgba(31,42,25,.1);box-shadow:none;backdrop-filter:none}
+.tab-panel:not(#tab-home) .v2-svc b{font-family:var(--font-sans);font-weight:500}
+.tab-panel:not(#tab-home) .cs-faq summary{font-family:var(--font-sans);font-weight:500;font-size:1rem}
+.tab-panel:not(#tab-home) .cs-faq{max-width:none;width:100%}
+.tab-panel:not(#tab-home) :is(.ct-form input,.ct-form select,.ct-form textarea){border-radius:0}
+.tab-panel:not(#tab-home) .ct-form h2{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+
+/* stray dot under the Work hero headline */
+.tab-panel:not(#tab-home) .v2-hero>:not(h1):not(p):not(a):not(ul){display:none}
+
+/* ===== V14: image heroes on inner pages, apparel slide, header logic ===== */
+.v2-marquee.h6-ticker{align-self:flex-start;width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);border:0;border-radius:0}
+.pg-gap{height:1.2rem}
+.sx-tag--light{color:var(--baby-pink)!important}
+.sx-hero--page{min-height:min(72vh,620px);padding-top:8.5rem;padding-bottom:4rem}
+.sx-hero--page h1{font-size:clamp(2.4rem,4.8vw,4rem)}
+.sx-hero--page .sx-copy{max-width:40rem}
+.sx-hero--page p{max-width:52ch}
+.sx-hero--page .cs-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem}
+.sx-hero--page .cs-cta-row .sx-cta{margin-top:.9rem}
+.sx-hero--page .sv-more{margin-top:.9rem}
+.sx-hero--page .cs-proof{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:.4rem 0 0;padding:0}
+.sx-hero--page .cs-proof li{padding:.4rem .9rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);font-size:.78rem;color:#fff}
+.sx-hero--page .cs-credit{margin:.2rem 0 0;font-size:.88rem;color:rgba(255,255,255,.85);max-width:none}
+.sx-hero--page .cs-credit b{color:var(--baby-pink)}
+.sx-hero--about{background-position:0 0,center 38%,0 0,0 0}
+.sx-hero--p{background-position:0 0,center 30%,0 0,0 0}
+.sx-hero--s{background-position:0 0,center 62%,0 0,0 0}
+.sx-hero--c{background-position:0 0,center 18%,0 0,0 0}
+.sx-hero--about .sx-copy{max-width:44rem}
+.sx-hero--about p{max-width:60ch}
+
+/* header floats over any page that starts with an image hero */
+body:has(.tab-panel.active>.sx-hero) header{position:fixed;top:0;left:0;right:0;border-bottom-color:transparent}
+body:has(.tab-panel.active>.sx-hero) header:not(.scrolled){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+body:has(.tab-panel.active>.sx-hero) header:not(.scrolled) .global-brand-logo,
+body:has(.tab-panel.active>.sx-hero) header:not(.scrolled) .tab-btn{color:#fff}
+body:has(.tab-panel.active>.sx-hero) header:not(.scrolled) .tab-btn{opacity:.9}
+body:has(.tab-panel.active>.sx-hero) header.scrolled{box-shadow:0 8px 30px rgba(31,42,25,.08)}
+
+/* Apparel slide: text left, scrolling homepage mock-up right */
+.rz-slide{position:relative;isolation:isolate;overflow:hidden;align-self:flex-start;width:100vw;max-width:none;margin:14px 0 0 calc(50% - 50vw);color:#fff;
+ padding:clamp(3rem,6vw,5rem) clamp(1.4rem,6vw,6.5rem) clamp(4.6rem,7vw,6rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;
+ background:linear-gradient(90deg,rgba(15,9,8,.8) 0%,rgba(15,9,8,.6) 100%),url('ryza-bg.jpg') center/cover no-repeat,radial-gradient(55% 60% at 85% 20%,rgba(246,176,187,.3),rgba(246,176,187,0) 65%),linear-gradient(150deg,#14200d,#2c3a21 55%,#3a2a26)}
+.rz-copy{display:grid;gap:1.3rem;justify-items:start;min-width:0}
+.rz-copy .sx-tag{color:var(--baby-pink)}
+.rz-slide h2{margin:0;font-family:var(--font-sans);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.12;letter-spacing:-.015em;color:#fff;text-transform:none;text-align:left;max-width:14em}
+.rz-sub{margin:0;max-width:46ch;font-size:1rem;line-height:1.55;color:rgba(255,255,255,.88);text-align:left}
+.rz-copy .sv-list{gap:1.1rem}
+.rz-copy .sv-actions{padding-left:0;margin-top:.4rem}
+.rz-shot{min-width:0;border-radius:14px;overflow:hidden;background:#1b1d15;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.rz-bar{display:flex;gap:7px;align-items:center;height:30px;padding:0 12px;background:#2a2c24}
+.rz-bar i{width:9px;height:9px;border-radius:50%;background:#5b5e50}
+.rz-view{height:clamp(340px,40vw,540px);overflow:hidden;background:#f1ebe1;container-type:size}
+.rz-view img{display:block;width:100%;height:auto;animation:rzScroll 60s linear infinite alternate}
+.rz-shot:hover .rz-view img{animation-play-state:paused}
+@keyframes rzScroll{to{transform:translateY(calc(-100% + 100cqh))}}
+@media(prefers-reduced-motion:reduce){.rz-view{overflow-y:auto}.rz-view img{animation:none}}
+@media(max-width:900px){.rz-slide{grid-template-columns:minmax(0,1fr);padding-left:1.4rem;padding-right:1.4rem}}
+
+/* ===== V14b: full-bleed services slide on every page ===== */
+.tab-panel .sv-slide{align-self:flex-start;width:100vw;max-width:none;margin:14px 0 4pt calc(50% - 50vw);border-radius:0;padding-left:clamp(1.4rem,6vw,6.5rem);padding-right:clamp(1.4rem,6vw,6.5rem)}
+.tab-panel .sv-slide .sv-logo{right:clamp(1.4rem,6vw,6.5rem)}
+@media(max-width:960px){.tab-panel .sv-slide{padding-left:1.4rem;padding-right:1.4rem}.tab-panel .sv-slide .sv-logo{right:1.4rem}}
+.sx-hero--about .sx-copy{max-width:36rem}
+.sx-hero--about p{max-width:52ch}
+
+/* V14c: keep hero copy clear of the photo subject */
+.sx-hero--page::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,9,6,.6) 0%,rgba(14,9,6,.28) 48%,rgba(14,9,6,0) 70%);pointer-events:none}
+.sx-hero--p .sx-copy,.sx-hero--s .sx-copy,.sx-hero--c .sx-copy{max-width:34rem}
+@media(max-width:820px){.sx-hero--page{padding-top:7.5rem;align-items:flex-end}.sx-hero--page::before{background:linear-gradient(0deg,rgba(14,9,6,.7),rgba(14,9,6,.25))}}
+
+/* V15: apparel panel, borderless full-bleed tickers */
+.sx-panel.p2{background:linear-gradient(0deg,rgba(14,20,10,.45),rgba(14,20,10,.2)),url('logistics-site.png') center/cover no-repeat,url('work-logistics.png') center/cover no-repeat,linear-gradient(150deg,#1d2a14,#4a5d3a 60%,#7e8c69)}
+.v2-marquee.h6-ticker,.sx-inds-tk{border:0!important;border-radius:0!important;box-shadow:none}
+
+/* V16: 20% darker hero */
+.sx-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.28);pointer-events:none}
+
+/* V17: space under contact hero */
+#tab-contact .sx-hero+.ct-wrap{margin-top:clamp(2.2rem,4vw,3.4rem)}
+
+#tab-home .sx-about--rest{padding-top:clamp(3rem,6vw,5rem)}
+
+/* V18: featured panel images */
+.sx-panel.p1{background:linear-gradient(0deg,rgba(10,10,10,.5),rgba(10,10,10,.4)),url('raptor-emails.png') center 30%/cover no-repeat,linear-gradient(150deg,#c97b8e,#f6b0bb 55%,#e7c2c8)}
+.sx-panel.p2{background:linear-gradient(0deg,rgba(10,10,10,.5),rgba(10,10,10,.4)),url('logistics-site.png') center/cover no-repeat,linear-gradient(150deg,#1d2a14,#4a5d3a 60%,#7e8c69)}
+
+/* V19: services background photo */
+.sv-slide{background:linear-gradient(90deg,rgba(15,9,8,.66) 0%,rgba(15,9,8,.8) 100%),url('services-bg.jpg') center/cover no-repeat,linear-gradient(150deg,#14200d,#2c3a21 55%,#3a2a26)!important}
+
+/* V20: about hero photo */
+.sx-hero--about{background:url('about-hero.jpg') center 30%/cover no-repeat,linear-gradient(150deg,#14200d,#2c3a21 55%,#3a2a26)!important}
+
+/* V21: taller pink project cards */
+.sx-strip{gap:16px}
+.sx-card,.sx-card.c1,.sx-card.c2,.sx-card.c3,.sx-card.c4{aspect-ratio:9/16;border-radius:10px;background:#F8C8D4;color:var(--ink)}
+.sx-card::before,.sx-card::after{display:none}
+.sx-card img,.sx-card.c4 img{inset:auto;top:1.1rem;left:1.1rem;right:1.1rem;width:calc(100% - 2.2rem);height:calc(100% - 11.5rem);object-fit:contain;object-position:center;border-radius:8px;z-index:0}
+.sx-card:hover img{transform:scale(1.03)}
+.sx-cap{z-index:1;padding:1.2rem 1.1rem 1.3rem;background:#F8C8D4}
+.sx-cap span{background:rgba(14,22,8,.09);color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+.sx-cap h3{color:var(--ink)}
+.sx-cap p{color:rgba(14,22,8,.75);min-height:2.8em}
+
+/* V22: featured panels use the project images */
+.sx-panel.p1{background:linear-gradient(0deg,rgba(10,10,10,.5),rgba(10,10,10,.4)),url('work-raptor-supplements.png') center/cover no-repeat,linear-gradient(150deg,#c97b8e,#f6b0bb 55%,#e7c2c8)}
+.sx-panel.p2{background:linear-gradient(0deg,rgba(10,10,10,.5),rgba(10,10,10,.4)),url('work-logistics.png') center/cover no-repeat,linear-gradient(150deg,#1d2a14,#4a5d3a 60%,#7e8c69)}
+
+/* V23: image fills top two-thirds of project cards */
+.sx-card img,.sx-card.c4 img{top:0;left:0;right:0;width:100%;height:66.667%;object-fit:cover;object-position:center top;border-radius:0}
+
+/* V24: Sessions "How it works" full-bleed image band */
+.tab-panel:not(#tab-home) .cs-how{position:relative;isolation:isolate;align-self:flex-start;width:100vw;max-width:none;margin:2.4rem 0 0 calc(50% - 50vw);padding:clamp(4rem,8vw,7rem) clamp(1.4rem,6vw,6.5rem);color:#fff;align-items:flex-start;
+ background:linear-gradient(0deg,rgba(10,8,6,.55),rgba(10,8,6,.55)),url('how-bg.jpg') center/cover no-repeat,linear-gradient(150deg,#14200d,#2c3a21 55%,#3a2a26)}
+.tab-panel:not(#tab-home) .cs-how .sx-tag{color:#fff}
+.tab-panel:not(#tab-home) .cs-how h2{color:#fff}
+.tab-panel:not(#tab-home) .cs-how h2 .script-accent{color:var(--baby-pink)}
+.tab-panel:not(#tab-home) .cs-how .cs-step{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.tab-panel:not(#tab-home) .cs-how .cs-step h3{color:#fff}
+.tab-panel:not(#tab-home) .cs-how .cs-step p{color:rgba(255,255,255,.88)}
+.tab-panel:not(#tab-home) .cs-how .cs-step i{background:var(--baby-pink);color:var(--ink)}
+
+/* V25: square, crisp edges everywhere */
+*,*::before,*::after{border-radius:0!important}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 </head>
 <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1581,22 +2137,22 @@
 <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></symbol>
 <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></symbol>
 <symbol id="ic-invoice" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19M9 12h7M9 15h4"/><rect x="9" y="17.2" width="7" height="2" rx="1"/></symbol>
-<symbol id="ic-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
     <!-- TOP FIXED HEADER WITH LOGO OVERLAY ACROSS ALL PAGES -->
-    <header>
+    <header id="siteHeader">
         <a href="#" onclick="switchTab(null, 'tab-home'); return false;" class="global-brand-header">
             <div class="global-brand-logo">SR <span>Studios</span></div>
         </a>
         <nav class="nav-tabs">
-            <button class="tab-btn active" onclick="switchTab(event, 'tab-home')">Get Started</button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-about')">About Us</button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-selected-work')">Selected Work</button>
+            <button class="tab-btn active" onclick="switchTab(event, 'tab-home')">Home</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-about')">About</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-selected-work')">Work</button>
             <button class="tab-btn" onclick="switchTab(event, 'tab-retainers')">Partnerships</button>
             <button class="tab-btn" onclick="switchTab(event, 'tab-consult')">Strategy Sessions</button>
             <button class="tab-btn" onclick="switchTab(event, 'tab-contact')">Contact</button>
         </nav>
+        <a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-hcta">Book a strategy call</a>
     </header>
 
     <div class="site-wrapper">
@@ -1606,557 +2162,150 @@
             <div id="tab-home" class="tab-panel active">
                 
                 <!-- 1. HERO -->
-                <section class="v2-hero">
-                    <p class="v2-eyebrow">Los Angeles &amp; Austin &middot; Growth Marketing Agency</p>
-                    <h1>Marketing that <span class="script-accent">scales</span> with you.</h1>
-                    <p class="v2-lead">Paid ads, email, and landing pages for e-commerce and category innovators, run by one execution team.</p>
-                    <div class="v2-cta">
-                        <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="btn-pill-burgundy">Book a strategy call</a>
-                        <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="v2-btn-ghost">See our projects</a>
+                <section class="sx-hero" aria-label="SR Studios">
+                    <div class="sx-copy">
+                        <h1>Turn more of your ad spend into revenue.</h1>
+                        <p>We run your paid ads, email and landing pages as one system, built for DTC and B2B brands that want more sales from the traffic they already pay for.</p>
+                        <a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-cta">Book a strategy call</a>
                     </div>
                 </section>
 
-                <!-- 2. TRUST MARQUEE -->
-                <section class="v2-marquee" aria-label="Client ratings">
-                    <div class="v2-track">
-                        <span><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i> Speed</span><span><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i> Communication</span><span><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i> Satisfaction</span>
-                        <span><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i> Speed</span><span><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i> Communication</span><span><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i> Satisfaction</span>
-                        <span><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i> Speed</span><span><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i> Communication</span><span><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i> Satisfaction</span>
-                        <span><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i> Speed</span><span><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i> Communication</span><span><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i> Satisfaction</span>
+                <!-- 2. TICKER -->
+                <section class="v2-marquee h6-ticker" aria-label="Client reviews and industries">
+                    <div class="v2-track"><span class="tk-ind">Logistics &amp; 3PL</span><span class="tk-ind">Supplements</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was fast and responsive.&rdquo; <b>Lending Services</b></span><span class="tk-ind">Fitness &amp; dance</span><span class="tk-ind">Aerospace manufacturing</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was direct, the work was quick.&rdquo; <b>DTC supplement brand</b></span><span class="tk-ind">Emergency management</span><span class="tk-ind">DTC e-commerce</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;She asked the right questions and was willing to do the work.&rdquo; <b>DTC dance class</b></span><span class="tk-ind">Creator economy</span><span class="tk-ind">Lending services</span><span class="tk-ind">Logistics &amp; 3PL</span><span class="tk-ind">Supplements</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was fast and responsive.&rdquo; <b>Lending Services</b></span><span class="tk-ind">Fitness &amp; dance</span><span class="tk-ind">Aerospace manufacturing</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was direct, the work was quick.&rdquo; <b>DTC supplement brand</b></span><span class="tk-ind">Emergency management</span><span class="tk-ind">DTC e-commerce</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;She asked the right questions and was willing to do the work.&rdquo; <b>DTC dance class</b></span><span class="tk-ind">Creator economy</span><span class="tk-ind">Lending services</span></div>
+                </section>
+
+                <!-- 2b. WHO WE ARE + FEATURED PROJECTS + NUMBERS -->
+                <section class="sx-about">
+                    <p class="sx-tag"><i></i>Who we are</p>
+                    <div class="sx-statement">
+                        <h2>We run ads, email and web as one system <span>to help growing brands lead their categories.</span></h2>
+                        <a href="#" onclick="switchTab(null, 'tab-about'); return false;" class="sx-more">&rarr; Read more</a>
+                    </div>
+                    </section>
+
+                <section class="rz-slide">
+                    <div class="rz-copy">
+                        <p class="sx-tag">Featured storefront</p>
+                        <h2>A DTC apparel storefront built to sell.</h2>
+                        <p class="rz-sub">A DTC storefront designed for an activewear-to-dinner dress brand, from the first product drop to email capture.</p>
+                        <div class="sv-actions"><a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-cta">Book a strategy call</a></div>
+                    </div>
+                    <div class="rz-shot" role="img" aria-label="Scrolling preview of the apparel storefront homepage design">
+                        <div class="rz-bar"><i></i><i></i><i></i></div>
+                        <div class="rz-view"><img src="ryza-homepage.jpg" alt="Apparel storefront homepage design mock-up" loading="lazy"></div>
+                    </div>
+                    <div class="sv-logo">SR Studios</div>
+                </section>
+
+                <section class="sx-duo">
+                    <p class="sx-tag"><i></i>Featured work</p>
+                    <div class="sx-duo-grid"><article class="sx-panel p1"><span class="sx-vert">Email marketing</span><div class="sx-pc"><h3>DTC supplement brand</h3><p>Email campaigns designed for a supplements brand.</p><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sx-learn">Learn more</a></div></article><article class="sx-panel p2"><span class="sx-vert">Web design</span><div class="sx-pc"><h3>3PL logistics website</h3><p>A clean, modern site built for a 3PL brand.</p><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sx-learn">Learn more</a></div></article></div>
+                </section>
+
+                <section class="sx-about sx-about--rest">
+                    <p class="sx-tag sx-tag2"><i></i>By the numbers</p>
+                    <div class="sx-nums"><div class="sx-stat"><b>5.0<span class="sx-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></b><h4>Client rating for delivery speed</h4><p>Rated 5.0 by clients on how fast we deliver.</p></div><div class="sx-stat"><b>5.0<span class="sx-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></b><h4>Client rating for communication</h4><p>Rated 5.0 by clients on how we communicate.</p></div><div class="sx-stat"><b>5.0<span class="sx-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></b><h4>Client rating for overall satisfaction</h4><p>Rated 5.0 by clients on their overall experience.</p></div></div>
+                    <p class="sx-indlabel">Industries we've worked in</p>
+                    <div class="sx-inds-tk"><ul class="sx-inds"><li>Logistics &amp; 3PL</li><li>Supplements</li><li>Fitness &amp; dance</li><li>Aerospace manufacturing</li><li>Emergency management</li><li>Lending services</li><li>DTC e-commerce</li><li>Creator economy</li><li>B2B services</li><li aria-hidden="true">Logistics &amp; 3PL</li><li aria-hidden="true">Supplements</li><li aria-hidden="true">Fitness &amp; dance</li><li aria-hidden="true">Aerospace manufacturing</li><li aria-hidden="true">Emergency management</li><li aria-hidden="true">Lending services</li><li aria-hidden="true">DTC e-commerce</li><li aria-hidden="true">Creator economy</li><li aria-hidden="true">B2B services</li></ul>
                     </div>
                 </section>
 
-                <!-- 3. ABOUT -->
-                <section class="v2-about">
-                    <h2>Growth marketing as your <span class="script-accent">competitive advantage</span></h2>
-                    <p>Our mission is to help complex businesses unlock sustainable, measurable expansion. We partner with category innovators across technology, biotech, industrial manufacturing, e-commerce, and beyond. Whether navigating long sales cycles in high-tech B2B or driving customer lifetime value in consumer markets, our integrated methodology transforms growth marketing into a core competitive advantage.</p>
-                    <div class="v2-stats">
-                        <div><b>5.0</b><small>Speed</small></div>
-                        <div><b>5.0</b><small>Communication</small></div>
-                        <div><b>5.0</b><small>Satisfaction</small></div>
+                <!-- 3. SERVICES -->
+                <section class="sv-slide" aria-label="Services">
+                    <h2>Three services.<br>One system.</h2>
+                    <div class="sv-tiles"><figure class="sv rv"><span class="rv-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Communication was fast and responsive. Results of high quality and what I wanted.&rdquo;</blockquote><figcaption>Lending Services &middot; Robert</figcaption></figure><figure class="sv rv"><span class="rv-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Communication was direct, the work was quick, and results were high quality and exactly what I wanted.&rdquo;</blockquote><figcaption>DTC supplement brand &middot; Lucas</figcaption></figure><figure class="sv rv"><span class="rv-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;I appreciated the collaborative environment and look forward to my next project.&rdquo;</blockquote><figcaption>DTC dance class &middot; Loren</figcaption></figure></div>
+                    
+                    <div class="sv-side">
+                        <ul class="sv-list">
+                            <li><b>Paid ads &amp; performance:</b> Google, Meta, Pinterest and Bing, with new campaigns and creative every week and weekly ROAS and revenue reporting.</li>
+                            <li><b>Email marketing:</b> Klaviyo flows and weekly newsletters, custom audience segmentation and revenue attribution reporting.</li>
+                            <li><b>Landing pages &amp; web:</b> Shopify and WordPress builds, a landing page for every campaign, and ongoing site management and audits.</li>
+                        </ul>
+                        <div class="sv-actions"><a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-cta">Book a strategy call</a><a href="#" onclick="switchTab(null, 'tab-retainers'); return false;" class="sv-more">See partnerships &rarr;</a></div>
                     </div>
+                    <div class="sv-logo">SR Studios</div>
                 </section>
 
-                <!-- 4. SELECTED WORK SHOWCASE -->
-                <section class="w-section">
-                    <p class="v2-eyebrow">Selected Work</p>
-                    <h2>Projects we're <span class="script-accent">proud of</span></h2>
-                    <div class="w-bento ">
-                        <article class="w-card w-feature">
-                            <div class="w-art" data-initials="LG"><img src="work-logistics.png" alt="Logistics 3PL web design" onerror="this.remove()"></div>
-                            <div class="w-glass">
-                                <span class="w-chip">3PL Web Design</span>
-                                <h3>Logistics</h3>
-                                <p>A clean, modern website built for a 3PL brand.</p>
-                            </div>
-                        </article>
-                        <article class="w-card">
-                            <div class="w-art" data-initials="RS"><img src="work-raptor-supplements.png" alt="Raptor Supplements creative" onerror="this.remove()"></div>
-                            <div class="w-glass">
-                                <span class="w-chip">Brand &amp; Creative</span>
-                                <h3>Raptor Supplements</h3>
-                                <blockquote>&ldquo;Communication was direct, the work was quick.&rdquo; <cite>Lucas</cite></blockquote>
-                            </div>
-                        </article>
-                        <article class="w-card">
-                            <div class="w-art" data-initials="CD"><img src="work-cardio-dance-disco.png" alt="Cardio Dance Disco mockups" onerror="this.remove()"></div>
-                            <div class="w-glass">
-                                <span class="w-chip">Creative &amp; Mockups</span>
-                                <h3>Cardio Dance Disco</h3>
-                                <blockquote>&ldquo;I received multiple mockups and was able to make changes.&rdquo; <cite>Loren</cite></blockquote>
-                            </div>
-                        </article>
-                        <article class="w-card w-wide">
-                            <div class="w-art w-portfolio"><img src="selected_work_portfolio.png" alt="SR Studios all projects showcase"></div>
-                            <div class="w-glass">
-                                <span class="w-chip">All Projects</span>
-                                <h3>Every project, in one place</h3>
-                            </div>
-                        </article>
-                    </div>
-                    <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="v2-btn-ghost">View all work &rarr;</a>
-                </section>
-
-                <section class="w-section" style="padding-top:1rem">
-                    <p class="v2-eyebrow">More Work</p>
-                    <h2>More we've <span class="script-accent">built</span></h2>
-                    <div class="px-bento">
-                        <article class="px-card px-12 px-emc">
-                            <div class="px-art px-art--mosaic">
-                                <div class="px-m1" style="--c1:#4A5D3A;--c2:#34402A"><img class="px-fill" src="emc-1.png" alt="Landing page design for an emergency management consulting website" loading="lazy" onerror="this.remove()"></div>
-                                <div class="px-m2" style="--c1:#F1C8C8;--c2:#F6B0BB"><img class="px-fill" src="emc-2.png" alt="Services grid layout from the same website" loading="lazy" onerror="this.remove()"></div>
-                                <div class="px-m3" style="--c1:#7E8C69;--c2:#34402A"><img class="px-fill" src="emc-3.png" alt="Process and quote section from the same website" loading="lazy" onerror="this.remove()"></div>
-                                <div class="px-m4" style="--c1:#CBD6BE;--c2:#4A5D3A"><img class="px-fill" src="emc-4.png" alt="Values section from the same website" loading="lazy" onerror="this.remove()"></div>
-                            </div>
-                            <div class="px-cap">
-                                <span class="w-chip">Web UI/UX &middot; B2B Architecture</span>
-                                <h3>Emergency management consulting</h3>
-                                <p>A conversion-focused B2B website that turns complex technical services into clear paths to a consultation request.</p>
-                                <ul class="px-tags"><li>Web UI/UX</li><li>B2B web architecture</li><li>Landing pages</li></ul>
-                            </div>
-                        </article>
-                        <article class="px-card px-4">
-                            <div class="px-art px-art--stats px-art--pink">
-                                <div class="px-plat"><span>Web UI/UX</span><span>Product positioning</span><span>Email</span><span>Invoice ads</span></div>
-                            </div>
-                            <div class="px-cap">
-                                <span class="w-chip">B2B Marketing</span>
-                                <h3>Aerospace equipment manufacturer</h3>
-                                <p>Full-funnel digital strategy and technical product positioning for a B2B manufacturer.</p>
-                            </div>
-                        </article>
-                        <article class="px-card px-4">
-                            <div class="px-art px-art--stats px-art--pink">
-                                <div class="px-plat"><span>Shopify</span><span>TikTok</span><span>Instagram</span><span>Influencer outreach</span></div>
-                            </div>
-                            <div class="px-cap">
-                                <span class="w-chip">Shopify &middot; Social Media</span>
-                                <h3>DTC e-commerce brand</h3>
-                                <p>A custom Shopify storefront plus full social media management across TikTok and Instagram, with affiliate and influencer outreach.</p>
-                                
-                            </div>
-                        </article>
-                        <article class="px-card px-4">
-                            <div class="px-art px-art--stats">
-                                <div class="px-plat"><span>TikTok</span><span>Instagram</span><span>Affiliate</span></div>
-                            </div>
-                            <div class="px-cap">
-                                <span class="w-chip">Social &amp; Affiliate</span>
-                                <h3>Creator-economy brand</h3>
-                                <p>Full social media management plus influencer and affiliate marketing, run on a steady daily cadence.</p>
-                            </div>
-                        </article>
-                    </div>
-                </section>
-
-                <!-- STRATEGY SESSIONS TEASER -->
-                <section class="w-section">
-                    <div class="q4">
-                        <span class="q4-pill">New &middot; Q1 2027 strategy plans</span>
-                        <h2>Book a <span class="script-accent">strategy session</span></h2>
-                        <p>Paid ads, email and landing page strategy built around your business. Sessions start at $149 and are credited toward your first month if you sign.</p>
-                        <div class="q4-cta">
-                            <a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="q4-btn">See the sessions</a>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 5. RETAINER PREVIEW CARDS -->
-                <section class="v2-plans-section">
-                    <h2>Three ways we <span class="script-accent">own your growth</span></h2>
-                    <div class="v2-plans">
-                        <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="v2-plan v2-plan-featured">
-                            <span class="v2-plan-flag">Core offer</span>
-                            <h3>Paid Ads &amp; Performance</h3>
-                            <p>Full paid media management, built around revenue.</p>
-                            <ul><li>Google, Meta, Pinterest and Bing ads</li><li>4-5 new ad creatives weekly</li><li>Weekly ROAS reporting</li></ul>
-                            <span class="v2-plan-cta">Book a strategy call <i>&rarr;</i></span>
-                        </a><a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="v2-plan">
-                            
-                            <h3>Email Marketing</h3>
-                            <p>Campaigns and Klaviyo flows, fully managed.</p>
-                            <ul><li>1-2 weekly newsletters and flows</li><li>Custom audience segmentation</li><li>Revenue attribution reporting</li></ul>
-                            <span class="v2-plan-cta">Book a strategy call <i>&rarr;</i></span>
-                        </a><a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="v2-plan">
-                            
-                            <h3>Landing Pages &amp; Web</h3>
-                            <p>Pages built to convert your ad traffic.</p>
-                            <ul><li>Shopify and WordPress builds</li><li>Landing pages for every campaign</li><li>Ongoing web management and audits</li></ul>
-                            <span class="v2-plan-cta">Book a strategy call <i>&rarr;</i></span>
-                        </a>
-                    </div>
-                    <a href="#" onclick="switchTab(null, 'tab-retainers'); return false;" class="v2-btn-ghost">Compare all partnerships &rarr;</a>
-                </section>
-
-                <!-- 6. SERVICES A LA CARTE -->
-                <section class="v2-services">
-                    <h2>Need just one piece?</h2>
-                    <p>Start with a single service or a custom mix. Perfect for getting started or supporting your existing team.</p>
-                    <div class="v2-services-row">
-                        <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="v2-svc"><b>Paid Advertising</b><span>Meta, Google, Pinterest and Bing</span><i>&rarr;</i></a><a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="v2-svc"><b>Email Marketing</b><span>Campaigns and Klaviyo flows</span><i>&rarr;</i></a><a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="v2-svc"><b>Landing Pages &amp; Web</b><span>Shopify and WordPress</span><i>&rarr;</i></a>
-                    </div>
-                </section>
-
-                <!-- PROCESS -->
-                <section class="w-section">
-                    <p class="v2-eyebrow">Our process</p>
-                    <h2>How we tackle <span class="script-accent">scale</span></h2>
-                    <p class="x-sub">A structured 90-day framework for auditing, executing, and scaling cross-channel growth.</p>
-                    <div class="pr-grid">
-                        <article class="pr-step"><span class="pr-n">1</span><h3>Audit &amp; Discover</h3><ul><li>Account and channel audits</li><li>Historical ad data and funnel review</li><li>Buyer personas and customer journey</li><li>KPI tracking and attribution baselines</li></ul></article>
-                        <article class="pr-step"><span class="pr-n">2</span><h3>Strategize + Launch</h3><ul><li>Channel strategy and campaign concepts</li><li>Ads, email and landing pages in production</li><li>First tests go live</li><li>Marketing and sales aligned</li></ul></article>
-                        <article class="pr-step pr-dark"><span class="pr-n">3</span><h3>Optimize + Scale</h3><ul><li>Test results analyzed</li><li>Double down on what wins</li><li>Budget moves toward performance</li><li>Next-quarter roadmap built</li></ul></article>
-                        <article class="pr-step"><span class="pr-n">4</span><h3>Sustain + Innovate</h3><ul><li>Quarterly growth roadmaps</li><li>Scale spend while protecting efficiency</li><li>New channels and formats tested</li><li>Lifecycle retention programs</li></ul></article>
-                    </div>
-                </section>
-
-                                <!-- 7. TESTIMONIALS -->
-                <section class="about-partners-section-new v2-quotes">
-                    <h2 class="about-partners-title-new">Our Partners</h2>
-                    <div class="partners-cards-grid">
-                        <div class="partner-card">
-                            <div>
-                                <div class="card-stars">★★★★★</div>
-                                <p class="card-quote">I had a pleasant business relationship with Staton and can't recommend her enough! She took I wanted and turned it into an icon/logo. Communication was fast and responsive. Results of high quality and what I wanted. Thank you and look forward to collaborating again!</p>
-                            </div>
-                            <div class="card-author">Lending Services | <span>Robert</span></div>
-                        </div>
-
-                        <div class="partner-card">
-                            <div>
-                                <div class="card-stars">★★★★★</div>
-                                <p class="card-quote">Communication was direct, the work was quick, and results were high quality and exactly what I wanted.</p>
-                            </div>
-                            <div class="card-author">Raptor Supplements | <span>Lucas</span></div>
-                        </div>
-
-                        <div class="partner-card">
-                            <div>
-                                <div class="card-stars">★★★★★</div>
-                                <p class="card-quote">Staton at SR Studios was amazing! From the moment I met her I could tell she was a go getter. She responded to my original email right away, asked the right questions and was willing to do the work. I received multiple mockups and was able to make changes. I appreciated the collaborative environment and look forward to my next project.</p>
-                            </div>
-                            <div class="card-author">Cardio Dance Disco | <span>Loren</span></div>
-                        </div>
-                    </div>
-                    <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="btn-pill-burgundy">SEE OUR PROJECTS</a>
-                </section>
-
-                <!-- UGC BANNER -->
-                <section class="w-section">
-                    <div class="ug">
-                        <div class="ug-copy">
-                            <p class="v2-eyebrow">UGC &amp; Content</p>
-                            <h2>Content that feels <span class="script-accent">real</span></h2>
-                            <p>After years of managing social media for brands, we started creating our own content. Here's a snapshot of organic growth on our channel.</p>
-                            <a class="btn-pill-burgundy ug-ig" href="https://instagram.com/s_ryan.co" target="_blank" rel="noopener"><svg class="px-ic px-ic--w" aria-hidden="true" focusable="false"><use href="#ic-ig"/></svg> Follow @s_ryan.co</a>
-                        </div>
-                        <div class="ug-stats">
-                            <div class="ug-t ug-1"><b>110K</b><small>organic views monthly</small></div>
-                            <div class="ug-t ug-2"><b>+1,500</b><small>followers in 180 days</small></div>
-                            <div class="ug-t ug-3"><b>80K</b><small>organic views on our top post</small></div>
-                            <div class="ug-t ug-4"><b>7</b><small>brand partnerships</small></div>
-                            <div class="ug-t ug-5"><b>2x</b><small>daily posting cadence</small></div>
-                        </div>
-                    </div>
-                </section>
-
-                                <!-- Q4 BANNER -->
-                <section class="w-section">
-                    <div class="q4">
-                        <span class="q4-pill">Now booking Q1 2027</span>
-                        <h2>Start your 90-day <span class="script-accent">growth plan</span></h2>
-                        <p>Tell us where you are. We'll audit what's working and map your first 90 days.</p>
-                        <div class="q4-cta">
-                            <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="q4-btn">Book a strategy call</a>
-                            <a href="#" onclick="switchTab(null, 'tab-retainers'); return false;" class="q4-ghost">See retainers</a>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- EDITORIAL FOOTER NAVIGATION -->
-                <section class="about-footer-block">
-                    <div class="about-footer-container">
-                        <div class="footer-nav-col">
-                            <h3>NAVIGATE</h3>
-                            <div class="footer-nav-links-grid">
-                                <a href="#" onclick="switchTab(null, 'tab-home'); return false;">HOME</a>
-                                <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;">PROJECTS</a>
-                                <a href="#" onclick="switchTab(null, 'tab-about'); return false;">ABOUT</a>
-                                <a href="#" onclick="switchTab(null, 'tab-contact'); return false;">STRATEGY CALL</a>
-                            </div>
-                        </div>
-                        <div class="footer-scale-col">
-                            <div class="footer-scale-title">Let’s<br>Scale</div>
-                            <div class="footer-scale-stack">
-                                <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="link-arrow-red">SEE OUR PROJECTS</a>
-                                <a href="#" onclick="switchTab(null, 'tab-about'); return false;" class="link-arrow-red">OUR COMMITMENT</a>
-                                <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="link-arrow-red">BOOK A STRATEGY CALL</a>
-                            </div>
-                        </div>
-                    </div>
+                <section class="sx-about sx-work-strip">
+                    <p class="sx-tag">Selected projects</p>
+                    <div class="sx-strip"><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sx-card c1" data-initials="LG"><img src="work-logistics.png" alt="B2B logistics website" loading="lazy" onerror="this.remove()"><div class="sx-cap"><span>Web design &middot; B2B</span><h3>B2B Logistics</h3><p>A clean, modern website for a 3PL brand.</p></div></a><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sx-card c2" data-initials="RS"><img src="work-raptor-supplements.png" alt="DTC supplement brand creative" loading="lazy" onerror="this.remove()"><div class="sx-cap"><span>Brand &amp; creative</span><h3>DTC Supplement Brand</h3><p>Creative for a supplements brand.</p></div></a><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sx-card c3" data-initials="CD"><img src="work-cardio-dance-disco.png" alt="DTC dance class creative" loading="lazy" onerror="this.remove()"><div class="sx-cap"><span>Creative &amp; mockups</span><h3>DTC Dance Class</h3><p>Mockups and creative for a dance fitness brand.</p></div></a><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sx-card c4" data-initials="DB"><img src="work-beauty.png" alt="DTC beauty website design" loading="lazy" onerror="this.remove()"><div class="sx-cap"><span>Web design &middot; DTC</span><h3>DTC Beauty Web Design</h3><p>A polished storefront and landing pages for a skincare brand.</p></div></a></div>
+                    <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sx-all">See all projects &rarr;</a>
                 </section>
 
             </div>
 
             <!-- TAB: ABOUT US -->
             <div id="tab-about" class="tab-panel">
-                
-                <!-- SECTION 1: HERO & SUSTAINABILITY -->
-                <section class="about-us-hero-new">
-                    <h1>ABOUT US</h1>
-                </section>
-
-                <!-- OUR MISSION -->
-                <section class="m-section">
-                    <p class="v2-eyebrow">Our Mission</p>
-                    <h2 class="m-headline">We help brands grow, <span class="script-accent">sustainably</span>.</h2>
-                    <div class="m-story">
-                        <div class="m-story-text">
-                            <p>SR Studios started with a simple belief: great marketing shouldn't feel like guesswork. Too many brands are handed a pile of disconnected tactics and left to sort out what's working. We wanted to build something different, one team that understands your business, your customer, and your numbers.</p>
-                            <p>From our studios in Los Angeles and Austin, we partner with founders and marketing leaders to build growth that lasts. That means clear strategy, creative that earns attention, and reporting you can actually read. We move fast, communicate openly, and treat every brand like it's our own.</p>
-                        </div>
-                        <aside class="m-glass">
-                            <span class="m-quote-mark">&ldquo;</span>
-                            <p>Growth marketing should be a core competitive advantage, not an afterthought.</p>
-                            <small>The SR Studios philosophy</small>
-                        </aside>
-                    </div>
-                    <div class="m-pillars">
-                        <article class="m-pillar">
-                            <span class="m-num">01</span>
-                            <h3>B2B Growth</h3>
-                            <p>Long sales cycles need patient, precise marketing. We build pipeline-focused campaigns and content that earn trust with buyers and support your sales team every step of the way.</p>
-                        </article>
-                        <article class="m-pillar">
-                            <span class="m-num">02</span>
-                            <h3>DTC &amp; E-Commerce</h3>
-                            <p>From first click to repeat purchase, we focus on the metrics that matter: return on ad spend, retention, and customer lifetime value, across paid, email, and your website.</p>
-                        </article>
-                        <article class="m-pillar">
-                            <span class="m-num">03</span>
-                            <h3>One Integrated Team</h3>
-                            <p>Strategy, creative, and execution under one roof. Your channels work together, your message stays consistent, and you always know who to call.</p>
-                        </article>
-                    </div>
-                    <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="btn-pill-burgundy">Start a conversation</a>
-                </section>
-
-                <section class="about-sustainability-split-new">
-                    <div class="sustainability-left-new">
-                        <span class="horizontal-tag-red">DIGITAL GROWTH AGENCY</span>
-                        <h2 class="sustainability-title-new">Committed to<br>Scaling<br>Sustainably</h2>
-                        <p class="sustainability-desc-new">
-                            We are proud to support local farms and wildlife conservation efforts in our community. We donate a portion of sales from each contract towards green energy and rainforest plants in our surrounding areas.
-                        </p>
-                    </div>
-                    <div class="sustainability-right-new">
-                        <img src="hands_soil.png" alt="Hands in soil with sprouting seedling">
+                <section class="sx-hero sx-hero--page sx-hero--about">
+                    <div class="sx-copy">
+                        <p class="sx-tag sx-tag--light">About SR Studios</p>
+                        <h1>One team for your ads, email and web.</h1>
+                        <p>SR Studios started with a simple belief: great marketing shouldn't feel like guesswork. Too many brands are handed a pile of disconnected tactics and left to sort out what's working. We built something different: one team that understands your business, your customer and your numbers.</p>
+                        <p>From our studios in Los Angeles and Austin, we partner with founders and marketing leaders on clear strategy, creative that earns attention, and reporting you can actually read.</p>
+                        <a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-cta">Book a strategy call</a>
                     </div>
                 </section>
 
-                <!-- SECTION 2: OUR PARTNERS -->
-                <section class="about-partners-section-new">
-                    <h2 class="about-partners-title-new">Our Partners</h2>
+                <section class="v2-marquee h6-ticker" aria-label="Client reviews and industries">
+                    <div class="v2-track"><span class="tk-ind">Logistics &amp; 3PL</span><span class="tk-ind">Supplements</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was fast and responsive.&rdquo; <b>Lending Services</b></span><span class="tk-ind">Fitness &amp; dance</span><span class="tk-ind">Aerospace manufacturing</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was direct, the work was quick.&rdquo; <b>DTC supplement brand</b></span><span class="tk-ind">Emergency management</span><span class="tk-ind">DTC e-commerce</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;She asked the right questions and was willing to do the work.&rdquo; <b>DTC dance class</b></span><span class="tk-ind">Creator economy</span><span class="tk-ind">Lending services</span><span class="tk-ind">Logistics &amp; 3PL</span><span class="tk-ind">Supplements</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was fast and responsive.&rdquo; <b>Lending Services</b></span><span class="tk-ind">Fitness &amp; dance</span><span class="tk-ind">Aerospace manufacturing</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was direct, the work was quick.&rdquo; <b>DTC supplement brand</b></span><span class="tk-ind">Emergency management</span><span class="tk-ind">DTC e-commerce</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;She asked the right questions and was willing to do the work.&rdquo; <b>DTC dance class</b></span><span class="tk-ind">Creator economy</span><span class="tk-ind">Lending services</span></div>
+                </section>
+
+                <section class="sv-slide" aria-label="Services">
+                    <h2>Three services.<br>One system.</h2>
+                    <div class="sv-tiles"><figure class="sv rv"><span class="rv-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Communication was fast and responsive. Results of high quality and what I wanted.&rdquo;</blockquote><figcaption>Lending Services &middot; Robert</figcaption></figure><figure class="sv rv"><span class="rv-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Communication was direct, the work was quick, and results were high quality and exactly what I wanted.&rdquo;</blockquote><figcaption>DTC supplement brand &middot; Lucas</figcaption></figure><figure class="sv rv"><span class="rv-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;I appreciated the collaborative environment and look forward to my next project.&rdquo;</blockquote><figcaption>DTC dance class &middot; Loren</figcaption></figure></div>
                     
-                    <div class="partners-cards-grid">
-                        <div class="partner-card">
-                            <div>
-                                <div class="card-stars">★★★★★</div>
-                                <p class="card-quote">I had a pleasant business relationship with Staton and can't recommend her enough! She took I wanted and turned it into an icon/logo. Communication was fast and responsive. Results of high quality and what I wanted. Thank you and look forward to collaborating again!</p>
-                            </div>
-                            <div class="card-author">Lending Services | <span>Robert</span></div>
-                        </div>
-
-                        <div class="partner-card">
-                            <div>
-                                <div class="card-stars">★★★★★</div>
-                                <p class="card-quote">Communication was direct, the work was quick, and results were high quality and exactly what I wanted.</p>
-                            </div>
-                            <div class="card-author">Raptor Supplements | <span>Lucas</span></div>
-                        </div>
-
-                        <div class="partner-card">
-                            <div>
-                                <div class="card-stars">★★★★★</div>
-                                <p class="card-quote">Staton at SR Studios was amazing! From the moment I met her I could tell she was a go getter. She responded to my original email right away, asked the right questions and was willing to do the work. I received multiple mockups and was able to make changes. I appreciated the collaborative environment and look forward to my next project.</p>
-                            </div>
-                            <div class="card-author">Cardio Dance Disco | <span>Loren</span></div>
-                        </div>
+                    <div class="sv-side">
+                        <ul class="sv-list">
+                            <li><b>Paid ads &amp; performance:</b> Google, Meta, Pinterest and Bing, with new campaigns and creative every week and weekly ROAS and revenue reporting.</li>
+                            <li><b>Email marketing:</b> Klaviyo flows and weekly newsletters, custom audience segmentation and revenue attribution reporting.</li>
+                            <li><b>Landing pages &amp; web:</b> Shopify and WordPress builds, a landing page for every campaign, and ongoing site management and audits.</li>
+                        </ul>
+                        <div class="sv-actions"><a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-cta">Book a strategy call</a><a href="#" onclick="switchTab(null, 'tab-retainers'); return false;" class="sv-more">See partnerships &rarr;</a></div>
                     </div>
-
-                    <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="btn-pill-burgundy">SEE OUR PROJECTS</a>
+                    <div class="sv-logo">SR Studios</div>
                 </section>
-
-                <!-- SECTION 3: BOOK CONSULTATION HERO BANNER -->
-                <section class="about-consultation-banner">
-                    <p class="consultation-tagline">Let’s<br>Scale</p>
-                    <h2 class="consultation-headline">Book Your Strategy Call</h2>
-                    <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="link-arrow-red">GIVE US A CALL</a>
-                </section>
-
-                <!-- SECTION 4: EDITORIAL FOOTER NAVIGATION -->
-                <section class="about-footer-block">
-                    <div class="about-footer-container">
-                        <div class="footer-nav-col">
-                            <h3>NAVIGATE</h3>
-                            <div class="footer-nav-links-grid">
-                                <a href="#" onclick="switchTab(null, 'tab-home'); return false;">HOME</a>
-                                <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;">PROJECTS</a>
-                                <a href="#" onclick="switchTab(null, 'tab-about'); return false;">ABOUT</a>
-                                <a href="#" onclick="switchTab(null, 'tab-contact'); return false;">STRATEGY CALL</a>
-                            </div>
-                        </div>
-                        <div class="footer-scale-col">
-                            <div class="footer-scale-title">Let’s<br>Scale</div>
-                            <div class="footer-scale-stack">
-                                <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="link-arrow-red">SEE OUR PROJECTS</a>
-                                <a href="#" onclick="switchTab(null, 'tab-about'); return false;" class="link-arrow-red">OUR COMMITMENT</a>
-                                <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="link-arrow-red">BOOK A STRATEGY CALL</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
             </div>
 
             <!-- TAB: SELECTED WORK (FULL BLEED PORTFOLIO SLOT) -->
             <div id="tab-selected-work" class="tab-panel">
-                <section class="v2-hero" style="padding-bottom:3rem">
-                    <p class="v2-eyebrow">Selected Work</p>
-                    <h1>Brands we've helped <span class="script-accent">shine</span>.</h1>
-                    <p class="v2-lead">Identity, creative, and marketing for founders who care how it looks and how it performs.</p>
-                </section>
-                <section class="w-section" style="padding-top:2rem">
-                    <div class="w-bento ">
-                        <article class="w-card w-feature">
-                            <div class="w-art" data-initials="LG"><img src="work-logistics.png" alt="Logistics 3PL web design" onerror="this.remove()"></div>
-                            <div class="w-glass">
-                                <span class="w-chip">3PL Web Design</span>
-                                <h3>Logistics</h3>
-                                <p>A clean, modern website built for a 3PL brand.</p>
-                            </div>
-                        </article>
-                        <article class="w-card">
-                            <div class="w-art" data-initials="RS"><img src="work-raptor-supplements.png" alt="Raptor Supplements creative" onerror="this.remove()"></div>
-                            <div class="w-glass">
-                                <span class="w-chip">Brand &amp; Creative</span>
-                                <h3>Raptor Supplements</h3>
-                                <blockquote>&ldquo;Communication was direct, the work was quick.&rdquo; <cite>Lucas</cite></blockquote>
-                            </div>
-                        </article>
-                        <article class="w-card">
-                            <div class="w-art" data-initials="CD"><img src="work-cardio-dance-disco.png" alt="Cardio Dance Disco mockups" onerror="this.remove()"></div>
-                            <div class="w-glass">
-                                <span class="w-chip">Creative &amp; Mockups</span>
-                                <h3>Cardio Dance Disco</h3>
-                                <blockquote>&ldquo;I received multiple mockups and was able to make changes.&rdquo; <cite>Loren</cite></blockquote>
-                            </div>
-                        </article>
-                        <article class="w-card w-wide">
-                            <div class="w-art w-portfolio"><img src="selected_work_portfolio.png" alt="SR Studios all projects showcase"></div>
-                            <div class="w-glass">
-                                <span class="w-chip">All Projects</span>
-                                <h3>Every project, in one place</h3>
-                            </div>
-                        </article>
+                <div class="pg-gap"></div>
+                <section class="rz-slide">
+                    <div class="rz-copy">
+                        <p class="sx-tag">Featured storefront</p>
+                        <h2>A DTC apparel storefront built to sell.</h2>
+                        <p class="rz-sub">A DTC storefront designed for an activewear-to-dinner dress brand, from the first product drop to email capture.</p>
+                        <div class="sv-actions"><a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-cta">Book a strategy call</a></div>
                     </div>
+                    <div class="rz-shot" role="img" aria-label="Scrolling preview of the apparel storefront homepage design">
+                        <div class="rz-bar"><i></i><i></i><i></i></div>
+                        <div class="rz-view"><img src="ryza-homepage.jpg" alt="Apparel storefront homepage design mock-up" loading="lazy"></div>
+                    </div>
+                    <div class="sv-logo">SR Studios</div>
                 </section>
 
-                <section class="w-section" style="padding-top:1rem">
-                    <p class="v2-eyebrow">More Work</p>
-                    <h2>More we've <span class="script-accent">built</span></h2>
-                    <div class="px-bento">
-                        <article class="px-card px-12 px-emc">
-                            <div class="px-art px-art--mosaic">
-                                <div class="px-m1" style="--c1:#4A5D3A;--c2:#34402A"><img class="px-fill" src="emc-1.png" alt="Landing page design for an emergency management consulting website" loading="lazy" onerror="this.remove()"></div>
-                                <div class="px-m2" style="--c1:#F1C8C8;--c2:#F6B0BB"><img class="px-fill" src="emc-2.png" alt="Services grid layout from the same website" loading="lazy" onerror="this.remove()"></div>
-                                <div class="px-m3" style="--c1:#7E8C69;--c2:#34402A"><img class="px-fill" src="emc-3.png" alt="Process and quote section from the same website" loading="lazy" onerror="this.remove()"></div>
-                                <div class="px-m4" style="--c1:#CBD6BE;--c2:#4A5D3A"><img class="px-fill" src="emc-4.png" alt="Values section from the same website" loading="lazy" onerror="this.remove()"></div>
-                            </div>
-                            <div class="px-cap">
-                                <span class="w-chip">Web UI/UX &middot; B2B Architecture</span>
-                                <h3>Emergency management consulting</h3>
-                                <p>A conversion-focused B2B website that turns complex technical services into clear paths to a consultation request.</p>
-                                <ul class="px-tags"><li>Web UI/UX</li><li>B2B web architecture</li><li>Landing pages</li></ul>
-                            </div>
-                        </article>
-                        <article class="px-card px-4">
-                            <div class="px-art px-art--stats px-art--pink">
-                                <div class="px-plat"><span>Web UI/UX</span><span>Product positioning</span><span>Email</span><span>Invoice ads</span></div>
-                            </div>
-                            <div class="px-cap">
-                                <span class="w-chip">B2B Marketing</span>
-                                <h3>Aerospace equipment manufacturer</h3>
-                                <p>Full-funnel digital strategy and technical product positioning for a B2B manufacturer.</p>
-                            </div>
-                        </article>
-                        <article class="px-card px-4">
-                            <div class="px-art px-art--stats px-art--pink">
-                                <div class="px-plat"><span>Shopify</span><span>TikTok</span><span>Instagram</span><span>Influencer outreach</span></div>
-                            </div>
-                            <div class="px-cap">
-                                <span class="w-chip">Shopify &middot; Social Media</span>
-                                <h3>DTC e-commerce brand</h3>
-                                <p>A custom Shopify storefront plus full social media management across TikTok and Instagram, with affiliate and influencer outreach.</p>
-                                
-                            </div>
-                        </article>
-                        <article class="px-card px-4">
-                            <div class="px-art px-art--stats">
-                                <div class="px-plat"><span>TikTok</span><span>Instagram</span><span>Affiliate</span></div>
-                            </div>
-                            <div class="px-cap">
-                                <span class="w-chip">Social &amp; Affiliate</span>
-                                <h3>Creator-economy brand</h3>
-                                <p>Full social media management plus influencer and affiliate marketing, run on a steady daily cadence.</p>
-                            </div>
-                        </article>
-                    </div>
+                <section class="sx-duo">
+                    <p class="sx-tag"><i></i>Featured work</p>
+                    <div class="sx-duo-grid"><article class="sx-panel p1"><span class="sx-vert">Email marketing</span><div class="sx-pc"><h3>DTC supplement brand</h3><p>Email campaigns designed for a supplements brand.</p><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sx-learn">Learn more</a></div></article><article class="sx-panel p2"><span class="sx-vert">Web design</span><div class="sx-pc"><h3>3PL logistics website</h3><p>A clean, modern site built for a 3PL brand.</p><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sx-learn">Learn more</a></div></article></div>
                 </section>
 
-                <!-- UGC BANNER -->
-                <section class="w-section">
-                    <div class="ug">
-                        <div class="ug-copy">
-                            <p class="v2-eyebrow">UGC &amp; Content</p>
-                            <h2>Content that feels <span class="script-accent">real</span></h2>
-                            <p>After years of managing social media for brands, we started creating our own content. Here's a snapshot of organic growth on our channel.</p>
-                            <a class="btn-pill-burgundy ug-ig" href="https://instagram.com/s_ryan.co" target="_blank" rel="noopener"><svg class="px-ic px-ic--w" aria-hidden="true" focusable="false"><use href="#ic-ig"/></svg> Follow @s_ryan.co</a>
-                        </div>
-                        <div class="ug-stats">
-                            <div class="ug-t ug-1"><b>110K</b><small>organic views monthly</small></div>
-                            <div class="ug-t ug-2"><b>+1,500</b><small>followers in 180 days</small></div>
-                            <div class="ug-t ug-3"><b>80K</b><small>organic views on our top post</small></div>
-                            <div class="ug-t ug-4"><b>7</b><small>brand partnerships</small></div>
-                            <div class="ug-t ug-5"><b>2x</b><small>daily posting cadence</small></div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Q4 BANNER -->
-                <section class="w-section">
-                    <div class="q4">
-                        <span class="q4-pill">Now booking Q1 2027</span>
-                        <h2>Start your 90-day <span class="script-accent">growth plan</span></h2>
-                        <p>Tell us where you are. We'll audit what's working and map your first 90 days.</p>
-                        <div class="q4-cta">
-                            <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="q4-btn">Book a strategy call</a>
-                            <a href="#" onclick="switchTab(null, 'tab-retainers'); return false;" class="q4-ghost">See retainers</a>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- EDITORIAL FOOTER NAVIGATION -->
-                <section class="about-footer-block">
-                    <div class="about-footer-container">
-                        <div class="footer-nav-col">
-                            <h3>NAVIGATE</h3>
-                            <div class="footer-nav-links-grid">
-                                <a href="#" onclick="switchTab(null, 'tab-home'); return false;">HOME</a>
-                                <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;">PROJECTS</a>
-                                <a href="#" onclick="switchTab(null, 'tab-about'); return false;">ABOUT</a>
-                                <a href="#" onclick="switchTab(null, 'tab-contact'); return false;">STRATEGY CALL</a>
-                            </div>
-                        </div>
-                        <div class="footer-scale-col">
-                            <div class="footer-scale-title">Let’s<br>Scale</div>
-                            <div class="footer-scale-stack">
-                                <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="link-arrow-red">SEE OUR PROJECTS</a>
-                                <a href="#" onclick="switchTab(null, 'tab-about'); return false;" class="link-arrow-red">OUR COMMITMENT</a>
-                                <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="link-arrow-red">BOOK A STRATEGY CALL</a>
-                            </div>
-                        </div>
-                    </div>
+                <section class="sx-about sx-work-strip">
+                    <p class="sx-tag">Selected projects</p>
+                    <div class="sx-strip"><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sx-card c1" data-initials="LG"><img src="work-logistics.png" alt="B2B logistics website" loading="lazy" onerror="this.remove()"><div class="sx-cap"><span>Web design &middot; B2B</span><h3>B2B Logistics</h3><p>A clean, modern website for a 3PL brand.</p></div></a><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sx-card c2" data-initials="RS"><img src="work-raptor-supplements.png" alt="DTC supplement brand creative" loading="lazy" onerror="this.remove()"><div class="sx-cap"><span>Brand &amp; creative</span><h3>DTC Supplement Brand</h3><p>Creative for a supplements brand.</p></div></a><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sx-card c3" data-initials="CD"><img src="work-cardio-dance-disco.png" alt="DTC dance class creative" loading="lazy" onerror="this.remove()"><div class="sx-cap"><span>Creative &amp; mockups</span><h3>DTC Dance Class</h3><p>Mockups and creative for a dance fitness brand.</p></div></a><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sx-card c4" data-initials="DB"><img src="work-beauty.png" alt="DTC beauty website design" loading="lazy" onerror="this.remove()"><div class="sx-cap"><span>Web design &middot; DTC</span><h3>DTC Beauty Web Design</h3><p>A polished storefront and landing pages for a skincare brand.</p></div></a></div>
+                    
                 </section>
             </div>
 
             <!-- TAB: PARTNERSHIP RETAINERS -->
             <div id="tab-retainers" class="tab-panel">
-                <section class="v2-hero" style="padding-bottom:2rem">
-                    <p class="v2-eyebrow">Partnerships</p>
-                    <h1>Full management for <span class="script-accent">your growth engine.</span></h1>
-                    <p class="v2-lead">Three core services, fully managed by one execution partner. Every partnership starts with a conversation about your goals.</p>
-                    <a class="cs-btn cs-btn--hero" href="#" onclick="switchTab(null, 'tab-contact'); return false;">Book a strategy call</a>
+                <section class="sx-hero sx-hero--page sx-hero--p"><div class="sx-copy">
+                    <p class="sx-tag sx-tag--light">Partnerships</p>
+                    <h1>Full management for your growth engine.</h1>
+                    <p>Three core services, fully managed by one execution partner. Every partnership starts with a conversation about your goals.</p>
+                    <a class="sx-cta" href="#" onclick="switchTab(null, 'tab-contact'); return false;">Book a strategy call</a>
+                </div></section>
+                <section class="v2-marquee h6-ticker" aria-label="Client reviews and industries">
+                    <div class="v2-track"><span class="tk-ind">Logistics &amp; 3PL</span><span class="tk-ind">Supplements</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was fast and responsive.&rdquo; <b>Lending Services</b></span><span class="tk-ind">Fitness &amp; dance</span><span class="tk-ind">Aerospace manufacturing</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was direct, the work was quick.&rdquo; <b>DTC supplement brand</b></span><span class="tk-ind">Emergency management</span><span class="tk-ind">DTC e-commerce</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;She asked the right questions and was willing to do the work.&rdquo; <b>DTC dance class</b></span><span class="tk-ind">Creator economy</span><span class="tk-ind">Lending services</span><span class="tk-ind">Logistics &amp; 3PL</span><span class="tk-ind">Supplements</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was fast and responsive.&rdquo; <b>Lending Services</b></span><span class="tk-ind">Fitness &amp; dance</span><span class="tk-ind">Aerospace manufacturing</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was direct, the work was quick.&rdquo; <b>DTC supplement brand</b></span><span class="tk-ind">Emergency management</span><span class="tk-ind">DTC e-commerce</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;She asked the right questions and was willing to do the work.&rdquo; <b>DTC dance class</b></span><span class="tk-ind">Creator economy</span><span class="tk-ind">Lending services</span></div>
                 </section>
 
                 <section class="w-section" style="padding-top:2rem">
@@ -2186,13 +2335,6 @@
                     </div>
                 </section>
 
-                <section class="w-section" style="padding-top:1rem">
-                    <p class="v2-eyebrow">Run all three</p>
-                    <h2>Want the <span class="script-accent">whole engine?</span></h2>
-                    <p class="x-sub">Paid ads, email and landing pages work best planned together. We can manage all three under one partnership, or start with a single service and add more as you grow.</p>
-                    <div class="v2-services-row"><a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="v2-svc"><b>Paid Advertising</b><span>Single or multi-platform</span><i>&rarr;</i></a><a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="v2-svc"><b>Email Marketing</b><span>Campaigns or full management</span><i>&rarr;</i></a><a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="v2-svc"><b>Landing Pages &amp; Web</b><span>Single pages or ongoing management</span><i>&rarr;</i></a></div>
-                </section>
-
                 <section class="w-section">
                     <div class="q4">
                         <span class="q4-pill">Not ready for a retainer?</span>
@@ -2204,70 +2346,26 @@
                         </div>
                     </div>
                 </section>
-
-                <section class="about-footer-block">
-                        <div class="about-footer-container">
-                            <div class="footer-nav-col">
-                                <h3>NAVIGATE</h3>
-                                <div class="footer-nav-links-grid">
-                                    <a href="#" onclick="switchTab(null, 'tab-home'); return false;">HOME</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;">PROJECTS</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-about'); return false;">ABOUT</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-contact'); return false;">STRATEGY CALL</a>
-                                </div>
-                            </div>
-                            <div class="footer-scale-col">
-                                <div class="footer-scale-title">Let’s<br>Scale</div>
-                                <div class="footer-scale-stack">
-                                    <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="link-arrow-red">SEE OUR PROJECTS</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-about'); return false;" class="link-arrow-red">OUR COMMITMENT</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="link-arrow-red">BOOK A STRATEGY CALL</a>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
             </div>
 
             <!-- TAB: STRATEGY SESSIONS -->
             <div id="tab-consult" class="tab-panel">
-                <section class="v2-hero" style="padding-bottom:2rem">
-                    <p class="v2-eyebrow">Q1 2027 strategy plans &middot; limited sessions</p>
-                    <h1>Get your Q1 marketing plan <span class="script-accent">in 30 days.</span></h1>
-                    <p class="v2-lead">Find what is costing you sales, and leave with the framework, campaign plan and playbook to scale your ads, email and landing pages next quarter. We do the thinking. You get the plan.</p>
+                <section class="sx-hero sx-hero--page sx-hero--s"><div class="sx-copy">
+                    <h1>Get your Q1 marketing plan in 30 days.</h1>
+                    <p>Find what is costing you sales, and leave with the framework, campaign plan and playbook to scale your ads, email and landing pages next quarter. We do the thinking. You get the plan.</p>
                     <div class="cs-cta-row">
-                        <a class="cs-btn cs-btn--hero" href="#cs-paid">Choose your session</a>
-                        <a class="cs-btn cs-btn--ghost" href="#" onclick="switchTab(null, 'tab-contact'); return false;">Not sure? Ask a question</a>
+                        <a class="sx-cta" href="#cs-paid">Choose your session</a>
+                        <a class="sv-more" href="#" onclick="switchTab(null, 'tab-contact'); return false;">Not sure? Ask a question</a>
                     </div>
                     <ul class="cs-proof"><li>Meta, Google, Pinterest and Bing ads</li><li>Klaviyo email and lifecycle</li><li>Landing pages on Shopify and WordPress</li></ul>
                     <p class="cs-credit"><b>&#10003;</b> Sign a retainer and your session fee comes off your first month.</p>
-                </section>
-
-                <section class="w-section" style="padding-top:1rem;padding-bottom:1rem">
-                    <p class="v2-eyebrow">Is this for you?</p>
-                    <h2>Built for brands that want <span class="script-accent">clarity</span></h2>
-                    <div class="cs-fit">
-                        <div class="cs-fit-card">
-                            <h3>This is for you if</h3>
-                            <ul class="cs-yes">
-                                <li>You spend on ads and are not sure what is working</li>
-                                <li>Your ads, email and landing pages are not working together</li>
-                                <li>You want a clear plan for the quarter, not another report</li>
-                                <li>You want to implement it yourself or hand it to your team</li>
-                            </ul>
-                        </div>
-                        <div class="cs-fit-card cs-fit-no">
-                            <h3>This is not for you if</h3>
-                            <ul class="cs-no">
-                                <li>You want a one-time fix with no follow-through</li>
-                                <li>You are not ready to put a plan into action</li>
-                                <li>You want guaranteed results from a single call</li>
-                            </ul>
-                        </div>
-                    </div>
+                </div></section>
+                <section class="v2-marquee h6-ticker" aria-label="Client reviews and industries">
+                    <div class="v2-track"><span class="tk-ind">Logistics &amp; 3PL</span><span class="tk-ind">Supplements</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was fast and responsive.&rdquo; <b>Lending Services</b></span><span class="tk-ind">Fitness &amp; dance</span><span class="tk-ind">Aerospace manufacturing</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was direct, the work was quick.&rdquo; <b>DTC supplement brand</b></span><span class="tk-ind">Emergency management</span><span class="tk-ind">DTC e-commerce</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;She asked the right questions and was willing to do the work.&rdquo; <b>DTC dance class</b></span><span class="tk-ind">Creator economy</span><span class="tk-ind">Lending services</span><span class="tk-ind">Logistics &amp; 3PL</span><span class="tk-ind">Supplements</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was fast and responsive.&rdquo; <b>Lending Services</b></span><span class="tk-ind">Fitness &amp; dance</span><span class="tk-ind">Aerospace manufacturing</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was direct, the work was quick.&rdquo; <b>DTC supplement brand</b></span><span class="tk-ind">Emergency management</span><span class="tk-ind">DTC e-commerce</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;She asked the right questions and was willing to do the work.&rdquo; <b>DTC dance class</b></span><span class="tk-ind">Creator economy</span><span class="tk-ind">Lending services</span></div>
                 </section>
 
                 <section class="w-section" id="cs-paid" style="padding-top:2rem">
-                    <p class="v2-eyebrow">Paid ads, email &amp; web</p>
+                    <p class="sx-tag">Paid ads, email &amp; web</p>
                     <h2>Choose how far you want <span class="script-accent">us to go</span></h2>
                     <p class="x-sub">Paid ads, email and landing pages planned as one system, tailored to your brand. Start small or get the full build.</p>
                     <div class="cs-grid cs-grid--4">
@@ -2311,25 +2409,14 @@
                     </div>
                 </section>
 
-                <section class="w-section">
-                    <p class="v2-eyebrow">What you walk away with</p>
-                    <h2>No guesswork. <span class="script-accent">Just next steps.</span></h2>
-                    <div class="cs-stack">
-                        <div><svg class="px-ic" aria-hidden="true"><use href="#ic-target"/></svg><h3>Clear priorities</h3><p>The few changes that will move performance most, ranked.</p></div>
-                        <div><svg class="px-ic" aria-hidden="true"><use href="#ic-ui"/></svg><h3>One system</h3><p>Ads, email and landing pages planned together instead of in silos.</p></div>
-                        <div><svg class="px-ic" aria-hidden="true"><use href="#ic-invoice"/></svg><h3>A written plan</h3><p>A framework you can hand to a team and run, not a call you forget.</p></div>
-                        <div><svg class="px-ic" aria-hidden="true"><use href="#ic-mail"/></svg><h3>Less effort</h3><p>We do the research, account review and planning so you do not have to.</p></div>
-                    </div>
-                </section>
-
-                <section class="w-section">
-                    <p class="v2-eyebrow">How it works</p>
+                <section class="w-section cs-how">
+                    <p class="sx-tag">How it works</p>
                     <h2>Two meetings. <span class="script-accent">One clear plan.</span></h2>
                     <div class="cs-steps"><div class="cs-step"><i>1</i><h3>Book</h3><p>Pick your session and reserve a time. Tell us a little about your brand ahead of time.</p></div><div class="cs-step"><i>2</i><h3>Discovery</h3><p>We learn what you offer, what you need and where it hurts, and I look through your accounts myself.</p></div><div class="cs-step"><i>3</i><h3>Strategy</h3><p>We meet again to walk through your strategy, framework and playbook so you can start implementing.</p></div></div>
                 </section>
 
                 <section class="w-section">
-                    <p class="v2-eyebrow">Questions</p>
+                    <p class="sx-tag">Questions</p>
                     <h2>Good to <span class="script-accent">know</span></h2>
                     <div class="cs-faq"><details><summary>Do I have to hire the agency afterward?</summary><p>No. Every session stands on its own, and you keep everything we build. If you like the strategy and want help running it, you can sign with us for ongoing marketing, and your session fee is deducted from your first month's retainer.</p></details><details><summary>What do I need to bring?</summary><p>Access to your ad accounts, email platform and website (view-only is fine), plus any brand assets you already have.</p></details><details><summary>Is this only for new clients?</summary><p>No. Brands with an existing team, other agencies or in-house marketers use these sessions for a second opinion and a plan for the next quarter.</p></details><details><summary>Which session should I pick?</summary><p>If you want a quick read on where you stand, start with the Strategy Call. If you want a full plan and playbook for the quarter, choose Strategy + Playbook. Not sure? Send us a message and we will recommend one.</p></details><details><summary>When can I start?</summary><p>We are booking Q1 2027 strategy plans now. Reach out and we will schedule your first meeting.</p></details></div>
                 </section>
@@ -2347,27 +2434,6 @@
                 </section>
 
                 <!-- EDITORIAL FOOTER NAVIGATION -->
-                <section class="about-footer-block">
-                    <div class="about-footer-container">
-                        <div class="footer-nav-col">
-                            <h3>NAVIGATE</h3>
-                            <div class="footer-nav-links-grid">
-                                <a href="#" onclick="switchTab(null, 'tab-home'); return false;">HOME</a>
-                                <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;">PROJECTS</a>
-                                <a href="#" onclick="switchTab(null, 'tab-about'); return false;">ABOUT</a>
-                                <a href="#" onclick="switchTab(null, 'tab-contact'); return false;">STRATEGY CALL</a>
-                            </div>
-                        </div>
-                        <div class="footer-scale-col">
-                            <div class="footer-scale-title">Let’s<br>Scale</div>
-                            <div class="footer-scale-stack">
-                                <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="link-arrow-red">SEE OUR PROJECTS</a>
-                                <a href="#" onclick="switchTab(null, 'tab-about'); return false;" class="link-arrow-red">OUR COMMITMENT</a>
-                                <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="link-arrow-red">BOOK A STRATEGY CALL</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
             </div>
 
 <div id="tab-privacy" class="tab-panel">
@@ -2378,27 +2444,6 @@
                 <section class="w-section" style="padding-top:1rem">
                     <article class="lg"><p class="lg-date">Effective October 27, 2026</p><h2>Who we are</h2><p>SR Studios ("we", "us") is a marketing agency based in Los Angeles, California and Austin, Texas. This policy explains what personal information we collect through this website and how we use it. Questions or requests: <a href="mailto:admin@srstudiosla.com">admin@srstudiosla.com</a>.</p><h2>Information we collect</h2><p>Information you give us. If you use the booking form or email us, we receive the details you provide, such as your name, email address, brand name, website or Instagram handle, the session you are interested in, your monthly ad spend range, and your description of your marketing challenge. The booking form opens your own email app with these details filled in. We receive them only if you send the email.</p><p>Information collected automatically. Our website is delivered by a third-party hosting provider, which may log technical information such as your IP address, browser type and the pages you request, for security and to operate the site.</p><p>Advertising and analytics tools. We may use tools such as the Meta Pixel and similar technologies to measure and improve our advertising. These tools may use cookies and similar technologies and may collect information such as your IP address, device and browser information and the pages you view on our site.</p><h2>How we use information</h2><ul><li>To respond to your inquiry and schedule or deliver a session or service</li><li>To prepare for and deliver the services you request</li><li>To operate, secure and improve our website</li><li>To measure and improve our advertising</li><li>To comply with legal obligations and enforce our terms</li><li>To send marketing emails only where permitted by law. Every marketing email will include an unsubscribe option.</li></ul><h2>How we share information</h2><p>We share information only with service providers that help us run our business, such as email, scheduling, payment, hosting and analytics providers, and with advertising platforms through the tools described above. We may also share information to comply with the law or protect rights and safety, or in connection with a sale or reorganization of our business. We do not sell your personal information for money.</p><h2>Cookies and advertising choices</h2><p>You can control cookies through your browser settings. You can also manage how Meta uses information to show you ads through your Meta account ad settings. Some browsers and devices offer opt-out signals or privacy controls you can enable.</p><h2>How long we keep information</h2><p>We keep personal information only as long as needed for the purposes described above, including to meet legal, tax and accounting requirements, and then delete or de-identify it.</p><h2>Your privacy rights</h2><p>Depending on where you live, including California and Texas, you may have the right to know what personal information we collect and how we use it, to access or obtain a copy of it, to correct it, to delete it, and to opt out of the sale or sharing of personal information for targeted advertising. You will not be treated differently for exercising these rights. To make a request, email <a href="mailto:admin@srstudiosla.com">admin@srstudiosla.com</a>. We may need to verify your identity before acting on a request, and you may use an authorized agent where the law allows.</p><h2>Security</h2><p>We use reasonable measures to protect information. Email is not encrypted end to end, so please do not send passwords, payment card numbers, government ID numbers or other sensitive information in the booking form or by email. If we need access to your accounts, we will ask you to use the platform's built-in sharing or partner access features.</p><h2>Children</h2><p>Our website is intended for business owners and marketers and is not directed to children under 16. We do not knowingly collect personal information from children.</p><h2>Third-party links</h2><p>Our site links to other sites such as Instagram. We do not control their content or practices, and this policy does not apply to them.</p><h2>Changes to this policy</h2><p>We may update this policy from time to time. The effective date above shows the latest version.</p><h2>Contact us</h2><p>SR Studios, Los Angeles, California and Austin, Texas. <a href="mailto:admin@srstudiosla.com">admin@srstudiosla.com</a>.</p></article>
                 </section>
-                <section class="about-footer-block">
-                        <div class="about-footer-container">
-                            <div class="footer-nav-col">
-                                <h3>NAVIGATE</h3>
-                                <div class="footer-nav-links-grid">
-                                    <a href="#" onclick="switchTab(null, 'tab-home'); return false;">HOME</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;">PROJECTS</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-about'); return false;">ABOUT</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-contact'); return false;">STRATEGY CALL</a>
-                                </div>
-                            </div>
-                            <div class="footer-scale-col">
-                                <div class="footer-scale-title">Let’s<br>Scale</div>
-                                <div class="footer-scale-stack">
-                                    <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="link-arrow-red">SEE OUR PROJECTS</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-about'); return false;" class="link-arrow-red">OUR COMMITMENT</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="link-arrow-red">BOOK A STRATEGY CALL</a>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
             </div>
 
             <div id="tab-terms" class="tab-panel">
@@ -2409,37 +2454,15 @@
                 <section class="w-section" style="padding-top:1rem">
                     <article class="lg"><p class="lg-date">Effective October 27, 2026</p><h2>Using this website</h2><p>By using this website you agree to these terms. If you do not agree, please do not use the site.</p><h2>Our services</h2><p>Information on this site describes SR Studios services in general terms. A strategy session, consultation or retainer is provided under the scope agreed with you in writing or by email at the time of booking. Strategy sessions provide analysis, recommendations and planning materials. Unless we agree otherwise in writing, you are responsible for deciding whether and how to implement them.</p><h2>Session credit</h2><p>If you sign a retainer with SR Studios after a paid strategy session, the amount you paid for that session is deducted from your first month's retainer fee.</p><h2>No guarantee of results</h2><p>Marketing performance depends on many factors outside our control, including your product, pricing, market, budget, creative, platform rules and timing. Examples, statistics and figures on this site describe past work or our own channel and are not a promise or guarantee of future results for you or anyone else.</p><h2>Intellectual property</h2><p>The content of this website, including text, design, graphics and the SR Studios name and logo, belongs to SR Studios or its licensors and may not be copied or reused without permission. Ownership of work delivered to clients is as agreed in the applicable written agreement.</p><h2>Third-party platforms</h2><p>Our services involve third-party platforms such as Meta, Google, Pinterest, Klaviyo and Shopify. Your use of those platforms is governed by their own terms, and we are not responsible for changes to their policies, pricing or availability.</p><h2>Limitation of liability</h2><p>To the fullest extent permitted by law, SR Studios is not liable for indirect, incidental or consequential damages arising from your use of this website or from information we provide. The website is provided as is.</p><h2>Governing law</h2><p>These terms are governed by the laws of the State of California, without regard to conflict of law rules.</p><h2>Changes and contact</h2><p>We may update these terms from time to time. Questions: <a href="mailto:admin@srstudiosla.com">admin@srstudiosla.com</a>.</p></article>
                 </section>
-                <section class="about-footer-block">
-                        <div class="about-footer-container">
-                            <div class="footer-nav-col">
-                                <h3>NAVIGATE</h3>
-                                <div class="footer-nav-links-grid">
-                                    <a href="#" onclick="switchTab(null, 'tab-home'); return false;">HOME</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;">PROJECTS</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-about'); return false;">ABOUT</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-contact'); return false;">STRATEGY CALL</a>
-                                </div>
-                            </div>
-                            <div class="footer-scale-col">
-                                <div class="footer-scale-title">Let’s<br>Scale</div>
-                                <div class="footer-scale-stack">
-                                    <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="link-arrow-red">SEE OUR PROJECTS</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-about'); return false;" class="link-arrow-red">OUR COMMITMENT</a>
-                                    <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="link-arrow-red">BOOK A STRATEGY CALL</a>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
             </div>
 
             <!-- TAB: CONTACT -->
             <div id="tab-contact" class="tab-panel">
-                <section class="v2-hero" style="padding-bottom:1.5rem">
-                    <p class="v2-eyebrow">Q1 2027 strategy plans &middot; limited sessions</p>
-                    <h1>Book your <span class="script-accent">strategy session.</span></h1>
-                    <p class="v2-lead">Tell us about your brand and what is not working. We will recommend the right session and get your first meeting on the calendar.</p>
+                <section class="sx-hero sx-hero--page sx-hero--c"><div class="sx-copy">
+                    <h1>Book your strategy session.</h1>
+                    <p>Tell us about your brand and what is not working. We will recommend the right session and get your first meeting on the calendar.</p>
                     <ul class="cs-proof"><li>Los Angeles &amp; Austin</li><li>Ads, email and landing pages, planned as one system</li><li>Sessions from $149</li></ul>
-                </section>
+                </div></section>
 
                 <section class="w-section ct-wrap" style="padding-top:1rem">
                     <form class="ct-form" id="bookingForm" onsubmit="return submitBooking(event)">
@@ -2476,13 +2499,12 @@
                             <h3>Not ready to book?</h3>
                             <p>See exactly what is included in each session first.</p>
                             <a class="cs-btn ct-pink" href="#" onclick="switchTab(null, 'tab-consult'); return false;">Compare sessions</a>
-                            <a class="ct-ig" href="https://instagram.com/s_ryan.co" target="_blank" rel="noopener">Follow @s_ryan.co on Instagram</a>
                         </div>
                     </aside>
                 </section>
 
                 <section class="w-section" style="padding-top:1rem">
-                    <p class="v2-eyebrow">Questions</p>
+                    <p class="sx-tag">Questions</p>
                     <h2>Before you <span class="script-accent">book</span></h2>
                     <div class="cs-faq">
                         <details><summary>Do I have to hire the agency afterward?</summary><p>No. Every session stands on its own and you keep everything we build. If you like the strategy and want help running it, you can sign with us for ongoing marketing, and your session fee is deducted from your first month's retainer.</p></details>
@@ -2493,36 +2515,50 @@
                 </section>
 
                 <!-- EDITORIAL FOOTER NAVIGATION -->
-                <section class="about-footer-block">
-                    <div class="about-footer-container">
-                        <div class="footer-nav-col">
-                            <h3>NAVIGATE</h3>
-                            <div class="footer-nav-links-grid">
-                                <a href="#" onclick="switchTab(null, 'tab-home'); return false;">HOME</a>
-                                <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;">PROJECTS</a>
-                                <a href="#" onclick="switchTab(null, 'tab-about'); return false;">ABOUT</a>
-                                <a href="#" onclick="switchTab(null, 'tab-contact'); return false;">STRATEGY CALL</a>
-                            </div>
-                        </div>
-                        <div class="footer-scale-col">
-                            <div class="footer-scale-title">Let’s<br>Scale</div>
-                            <div class="footer-scale-stack">
-                                <a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="link-arrow-red">SEE OUR PROJECTS</a>
-                                <a href="#" onclick="switchTab(null, 'tab-about'); return false;" class="link-arrow-red">OUR COMMITMENT</a>
-                                <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="link-arrow-red">BOOK A STRATEGY CALL</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
             </div>
 
         </main>
     </div>
 
-    <footer>
-        <div class="footer-container">
-            <div>&copy; 2026 SR Studios. All Rights Reserved. &nbsp;&middot;&nbsp; <a href="#privacy" class="ft-link" onclick="goHash('privacy');return false;">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#terms" class="ft-link" onclick="goHash('terms');return false;">Terms</a></div>
-            <div>Los Angeles &amp; Austin</div>
+    <footer class="sx-foot">
+        <div class="sx-foot-in">
+            <div class="sx-foot-top">
+                <a class="sx-foot-logo" href="#home" onclick="goHash('home');return false;" aria-label="SR Studios home">SR Studios</a>
+                <nav class="sx-foot-col" aria-label="Services"><h5>Services</h5>
+                    <a href="#retainers" onclick="goHash('retainers');return false;">Paid ads</a>
+                    <a href="#retainers" onclick="goHash('retainers');return false;">Email marketing</a>
+                    <a href="#retainers" onclick="goHash('retainers');return false;">Landing pages &amp; web</a>
+                    <a href="#retainers" onclick="goHash('retainers');return false;">Partnerships</a>
+                </nav>
+                <nav class="sx-foot-col" aria-label="Studio"><h5>Studio</h5>
+                    <a href="#home" onclick="goHash('home');return false;">Home</a>
+                    <a href="#about" onclick="goHash('about');return false;">About</a>
+                    <a href="#work" onclick="goHash('work');return false;">Selected work</a>
+                </nav>
+                <nav class="sx-foot-col" aria-label="Contact"><h5>Contact</h5>
+                    <a href="#sessions" onclick="goHash('sessions');return false;">Strategy sessions</a>
+                    <a href="#contact" onclick="goHash('contact');return false;">Contact us</a>
+                    <a href="mailto:admin@srstudiosla.com">admin@srstudiosla.com</a>
+                    <span>Los Angeles &amp; Austin</span>
+                </nav>
+                <nav class="sx-foot-col" aria-label="Legal"><h5>Legal</h5>
+                    <a href="#privacy" onclick="goHash('privacy');return false;">Privacy Policy</a>
+                    <a href="#terms" onclick="goHash('terms');return false;">Terms</a>
+                </nav>
+            </div>
+            <div class="sx-foot-bot">
+                <h3 class="sx-foot-h">Let&rsquo;s plan your growth. Tell us your <em>brand</em> and <em>email</em> and we&rsquo;ll set up your <em>strategy call</em>.</h3>
+                <div class="sx-foot-formwrap">
+                    <form class="sx-foot-form" id="sxFootForm" novalidate>
+                        <label><span class="sx-sr">First name</span><input type="text" name="fn" placeholder="First Name" autocomplete="given-name"></label>
+                        <label><span class="sx-sr">Email address</span><input type="email" name="em" placeholder="Email Address" autocomplete="email" required></label>
+                        <label><span class="sx-sr">Brand or website</span><input type="text" name="br" placeholder="Brand or Website"></label>
+                        <button type="submit">Book a strategy call</button>
+                    </form>
+                    <p class="sx-foot-fine">This opens your email app with your details filled in. Nothing is sent until you send it. See our <a href="#privacy" onclick="goHash('privacy');return false;">Privacy Policy</a>.</p>
+                </div>
+            </div>
+            <div class="sx-foot-base">&copy; 2026 SR Studios. All Rights Reserved.</div>
         </div>
     </footer>
 
@@ -2531,11 +2567,10 @@
         <div class="sr-popup-card">
             <button class="sr-popup-close" id="srPopupClose" aria-label="Close">&times;</button>
             <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            <h2 id="srPopupTitle">Welcome to <span class="script-accent" style="color:var(--red-accent)">SR Studios</span></h2>
-            <p>Follow our social channels <b>@s_ryan.co</b> on Instagram, and book a strategy call today! &#11088;&#65039;</p>
+            <h2 id="srPopupTitle">Ready to <span class="script-accent">scale?</span></h2>
+            <p>Paid ads, email and landing pages, planned around your brand. Choose a strategy session and get your Q1 plan.</p>
             <div class="sr-popup-actions">
-                <a href="mailto:admin@srstudiosla.com?subject=Strategy%20Call%20Request" class="btn-pill-burgundy">Book a strategy call</a>
-                <a href="https://instagram.com/s_ryan.co" target="_blank" rel="noopener" class="v2-btn-ghost">Follow @s_ryan.co</a>
+                <a href="#sessions" id="srPopupCta" class="btn-pill-burgundy">Book a strategy call</a>
             </div>
         </div>
     </div>
@@ -2547,6 +2582,7 @@
             function close(){p.classList.remove('open');try{sessionStorage.setItem('srPopupSeen','1')}catch(e){}}
             if(!seen){setTimeout(function(){p.classList.add('open')},1500)}
             document.getElementById('srPopupClose').addEventListener('click',close);
+            document.getElementById('srPopupCta').addEventListener('click',function(e){e.preventDefault();close();switchTab(null,'tab-consult');window.scrollTo(0,0)});
             p.addEventListener('click',function(e){if(e.target===p)close()});
             document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
         })();
@@ -2597,5 +2633,19 @@ var cbN=0,cbT;function cbAdd(btn){cbN++;var c=document.getElementById('cbCount')
 </body>
 </html>
 
+
+
+    <script>
+        (function(){
+            var h=document.getElementById('siteHeader');
+            function upd(){var hero=document.querySelector('.tab-panel.active .sx-hero');var t=((hero&&hero.offsetHeight)||600)-90;h.classList.toggle('scrolled',window.scrollY>t)}
+            window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+            document.addEventListener('click',function(){setTimeout(upd,60)});upd();
+        })();
+    
+(function(){var f=document.getElementById('sxFootForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),em=(d.get('em')||'').toString().trim();if(!em){f.em.focus();return;}
+var body='Name: '+(d.get('fn')||'')+'\nEmail: '+em+'\nBrand / website: '+(d.get('br')||'')+'\n\nI would like to book a strategy call.';
+window.location.href='mailto:admin@srstudiosla.com?subject='+encodeURIComponent('Strategy Call Request')+'&body='+encodeURIComponent(body);});})();
+</script>
 
 </body></html>
