@@ -2548,6 +2548,97 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
  .cs-grid{align-items:start!important}
  .cs-flag{position:static!important;justify-self:start;align-self:flex-start;margin:0 0 .7rem;display:inline-block;width:max-content}
 }
+
+/* V50: brand emails + carousel ads */
+.bm-sec{align-self:flex-start;width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);box-sizing:border-box;background:#F3F1EA;color:#242424;padding:clamp(3rem,6vw,5rem) clamp(1.4rem,6vw,6.5rem);text-align:left}
+.bm-head{display:grid;gap:.9rem;justify-items:start;margin-bottom:2.2rem}
+.bm-h2{margin:0;font-family:var(--sx-display);font-weight:400;font-size:clamp(1.9rem,3.8vw,3.2rem);line-height:1.08;color:#242424;text-transform:none;text-align:left}
+.bm-h2 em{color:#a8233f}
+.bm-sub{margin:0;max-width:52ch;font-size:1rem;line-height:1.55;color:#4a4a4a;text-align:left}
+.bm-lbl{margin:2rem 0 .9rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#242424;text-align:left}
+.bm-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 4px 14px}
+.bm-row::-webkit-scrollbar{display:none}
+.bm-card{margin:0;flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;background:#fff;box-shadow:0 14px 32px rgba(36,36,36,.18)}
+.bm-ad .bm-card{flex-basis:calc((100% - 64px)/5)}
+.bm-card img{display:block;width:100%;height:auto}
+@media(max-width:900px){.bm-card{flex-basis:44%}.bm-ad .bm-card{flex-basis:44%}}
+@media(max-width:700px){.bm-card{flex-basis:68vw}.bm-ad .bm-card{flex-basis:78vw}}
+
+/* V51: services merge + webinars */
+.w-section .cs-lead,.cs-lead{margin:.6rem 0 1.8rem;max-width:56ch;font-size:1.02rem;line-height:1.6;color:#4a4a4a!important;text-align:left}
+.w-section{scroll-margin-top:7rem}
+#cs-partner,#wb-invite,#wb-learn{scroll-margin-top:6.5rem}
+.sx-hero--w{background:radial-gradient(60% 80% at 82% 30%,rgba(248,200,212,.28),transparent 70%),linear-gradient(150deg,#161616,#242424 60%,#33242a)!important;min-height:auto;padding-bottom:4.5rem}
+.sx-hero--w .wb-hero-in{width:100%;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;text-align:left}
+.sx-hero--w .sx-copy{max-width:36rem}
+.sx-hero--w h1 span{color:#F8C8D4;font-style:italic}
+.wb-ticket{background:#fff;color:#242424;padding:2rem 1.8rem;text-align:left;border-top:6px solid #F8C8D4;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.wb-ticket p{margin:0;max-width:none;color:#242424}
+.wb-ticket .wb-t-lbl{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#a8233f!important}
+.wb-ticket .wb-t-date{font-family:var(--sx-display);font-size:clamp(3.4rem,6vw,5rem);line-height:1;margin-top:.8rem!important;letter-spacing:-.02em}
+.wb-ticket .wb-t-date b{font-weight:400;font-style:italic;color:#a8233f}
+.wb-ticket .wb-t-day{font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:#5c5c5c!important;margin-top:.5rem!important}
+.wb-ticket .wb-t-time{font-family:var(--sx-display);font-size:1.5rem;margin-top:1.1rem!important;padding-top:1.1rem;border-top:1px solid #e3ddd6}
+.wb-ticket .wb-t-note{font-size:.95rem;margin-top:.7rem!important;font-weight:600}
+.wb-ticket .wb-t-fine{font-size:.78rem;margin-top:.8rem!important;color:#6b6b6b!important;line-height:1.5}
+.wb-sec{align-self:flex-start;width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);box-sizing:border-box;padding:clamp(3.2rem,6vw,5.5rem) clamp(1.4rem,6vw,6.5rem);text-align:left}
+.wb-in{max-width:1180px;margin:0 auto;display:grid;gap:1rem;justify-items:start}
+.wb-light{background:#F3F1EA;color:#242424}
+.wb-dark{background:#242424;color:#fff}
+.wb-h2{margin:0;font-family:var(--sx-display);font-weight:400;font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;text-transform:none;text-align:left}
+.wb-light .wb-h2{color:#242424}.wb-dark .wb-h2{color:#fff}
+.wb-h2 em{color:#a8233f}.wb-dark .wb-h2 em{color:#F8C8D4}
+.wb-dark .sx-tag{color:#F8C8D4}
+.wb-lead{margin:0;max-width:56ch;font-size:1.02rem;line-height:1.6;color:#4a4a4a;text-align:left}
+.wb-dark .wb-lead{color:rgba(255,255,255,.82)}
+.wb-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;width:100%;margin-top:1.4rem}
+.wb-card{background:#fff;padding:1.6rem 1.4rem 1.7rem;text-align:left;border-top:4px solid #F8C8D4}
+.wb-card span{display:block;font-family:var(--sx-display);font-size:2.6rem;line-height:1;color:#a8233f;margin-bottom:.9rem}
+.wb-card h3{margin:0 0 .6rem;font-family:var(--sx-display);font-weight:400;font-size:1.4rem;line-height:1.2;color:#242424}
+.wb-card p{margin:0;font-size:.95rem;line-height:1.55;color:#555}
+.wb-dark .wb-card{background:#2f2f2f;border-top-color:#F8C8D4}
+.wb-dark .wb-card h3{color:#fff}.wb-dark .wb-card p{color:rgba(255,255,255,.78)}
+.wb-who .wb-card{padding-top:1.9rem}
+.wb-steps{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;width:100%}
+.wb-steps li{background:#fff;padding:1.6rem 1.4rem;border-left:4px solid #a8233f;text-align:left}
+.wb-steps b{display:inline-flex;width:2.2rem;height:2.2rem;align-items:center;justify-content:center;background:#242424;color:#fff;font-size:.9rem;margin-bottom:.9rem}
+.wb-steps h3{margin:0 0 .45rem;font-family:var(--sx-display);font-weight:400;font-size:1.4rem;color:#242424}
+.wb-steps p{margin:0;font-size:.95rem;line-height:1.55;color:#555}
+.wb-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.wb-split>div{display:grid;gap:1rem;justify-items:start}
+.wb-direct{margin:.4rem 0 0;color:rgba(255,255,255,.75)}.wb-direct a{color:#F8C8D4}
+.wb-form{background:#fff;color:#242424;padding:1.8rem;display:grid;gap:1rem;width:100%;text-align:left}
+.wb-form label{display:grid;gap:.4rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#242424}
+.wb-form input[type=text],.wb-form input[type=email],.wb-form select{width:100%;padding:.85rem .9rem;border:1px solid #c9c2b8;border-radius:0;background:#fff;font:inherit;font-size:1rem;text-transform:none;letter-spacing:0;font-weight:400;color:#242424}
+.wb-form .wb-check{display:flex;gap:.7rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:400;font-size:.82rem;line-height:1.5;color:#4a4a4a}
+.wb-form .wb-check input{margin-top:.25rem}
+.wb-form .wb-check a{color:#242424;text-decoration:underline}
+.wb-form .sx-cta{justify-self:start;border:0;cursor:pointer;margin:0}
+.wb-fine{margin:0;font-size:.78rem;color:#6b6b6b;line-height:1.5}
+.wb-promo{align-self:flex-start;width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);box-sizing:border-box;background:#242424;color:#fff;padding:clamp(2.6rem,5vw,4rem) clamp(1.4rem,6vw,6.5rem);text-align:left}
+.wb-promo-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.wb-promo-in>div:first-child{display:grid;gap:.8rem;max-width:44rem;justify-items:start}
+.wb-promo h2{margin:0;font-family:var(--sx-display);font-weight:400;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.1;color:#fff;text-transform:none;text-align:left}
+.wb-promo h2 em{color:#F8C8D4}
+.wb-promo p{margin:0;color:rgba(255,255,255,.8);text-align:left}
+.wb-promo .sx-tag{color:#F8C8D4}
+@media(max-width:900px){.sx-hero--w .wb-hero-in{grid-template-columns:1fr}.wb-split{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .wb-cards,.wb-steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.9rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:.4rem}
+ .wb-cards::-webkit-scrollbar,.wb-steps::-webkit-scrollbar{display:none}
+ .wb-cards>.wb-card,.wb-steps>li{flex:0 0 78%;scroll-snap-align:start}
+ .wb-ticket{padding:1.6rem 1.4rem}
+}
+
+/* V52: differentiate brand sections */
+.bm-pink{background:#F8C8D4}
+.bm-pink .bm-card{box-shadow:0 14px 32px rgba(120,20,50,.22)}
+.bm-pink .bm-sub{color:#4a2a33}
+.bm-dark{background:#242424;color:#fff}
+.bm-dark .bm-h2{color:#fff}.bm-dark .bm-h2 em{color:#F8C8D4}
+.bm-dark .bm-sub{color:rgba(255,255,255,.78)}
+.bm-dark .bm-lbl{color:#F8C8D4}.bm-dark .sx-tag{color:#F8C8D4}
+.bm-dark .bm-card{box-shadow:0 14px 32px rgba(0,0,0,.55)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 </head>
@@ -2583,8 +2674,8 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
             <button class="tab-btn active" onclick="switchTab(event, 'tab-home')">Home</button>
             <button class="tab-btn" onclick="switchTab(event, 'tab-about')">About</button>
             <button class="tab-btn" onclick="switchTab(event, 'tab-selected-work')">Work</button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-retainers')">Partnerships</button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-consult')">Strategy Sessions</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-consult')">Services</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-webinars')">Webinars</button>
             <button class="tab-btn" onclick="switchTab(event, 'tab-contact')">Contact</button>
         </nav>
         <a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-hcta">Book a strategy call</a>
@@ -2654,6 +2745,7 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
                         <div class="sv-actions"><a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-cta">Book a strategy call</a></div>
                     </div>
                 </section>
+<section class="bm-sec bm-pink" aria-label="Skincare emails and carousel ads"><div class="bm-head"><p class="sx-tag"><i></i>Email &amp; paid social</p><h2 class="bm-h2">Emails and carousel ads <em>for a DTC skincare brand.</em></h2><p class="bm-sub">A product launch, welcome, bestsellers and win-back email, plus a five-slide carousel ad, all in one brand voice.</p></div><p class="bm-lbl">Email design</p><div class="bm-row bm-em"><figure class="bm-card"><img src="sk-email-1.jpg" alt="DTC skincare email design: product launch" width="720" height="1200" loading="lazy"></figure><figure class="bm-card"><img src="sk-email-2.jpg" alt="DTC skincare email design: welcome series" width="720" height="1200" loading="lazy"></figure><figure class="bm-card"><img src="sk-email-3.jpg" alt="DTC skincare email design: bestsellers" width="720" height="1200" loading="lazy"></figure><figure class="bm-card"><img src="sk-email-4.jpg" alt="DTC skincare email design: win-back" width="720" height="1200" loading="lazy"></figure></div><p class="bm-lbl">Carousel ad &middot; 5 slides</p><div class="bm-row bm-ad"><figure class="bm-card"><img src="sk-ad-1.jpg" alt="DTC skincare carousel ad, slide 1 of 5: hook" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sk-ad-2.jpg" alt="DTC skincare carousel ad, slide 2 of 5: hero product" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sk-ad-3.jpg" alt="DTC skincare carousel ad, slide 3 of 5: glow" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sk-ad-4.jpg" alt="DTC skincare carousel ad, slide 4 of 5: the ritual" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sk-ad-5.jpg" alt="DTC skincare carousel ad, slide 5 of 5: call to action" width="1080" height="1080" loading="lazy"></figure></div></section>
 
                 <section class="ph-slide ph-b">
                     <div class="ph-copy">
@@ -2664,6 +2756,7 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
                     </div>
                     <div class="rz-shot ph-shot" role="img" aria-label="Scrolling preview of the wellness spa website homepage design"><div class="rz-bar"><i></i><i></i><i></i></div><div class="rz-view"><img src="spa-homepage.jpg" alt="wellness spa website homepage design mock-up"></div></div>
                 </section>
+<section class="bm-sec bm-dark" aria-label="Wellness spa emails and carousel ads"><div class="bm-head"><p class="sx-tag"><i></i>Email &amp; paid social</p><h2 class="bm-h2">Emails and carousel ads <em>for a wellness spa.</em></h2><p class="bm-sub">A welcome, new-ritual, first-visit and seasonal email, plus a five-slide carousel ad, designed around one goal: booked rituals.</p></div><p class="bm-lbl">Carousel ad &middot; 5 slides</p><div class="bm-row bm-ad"><figure class="bm-card"><img src="sp-ad-1.jpg" alt="Wellness spa carousel ad, slide 1 of 5: hook" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sp-ad-2.jpg" alt="Wellness spa carousel ad, slide 2 of 5: the brand promise" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sp-ad-3.jpg" alt="Wellness spa carousel ad, slide 3 of 5: the four rooms" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sp-ad-4.jpg" alt="Wellness spa carousel ad, slide 4 of 5: the experience" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sp-ad-5.jpg" alt="Wellness spa carousel ad, slide 5 of 5: call to action" width="1080" height="1080" loading="lazy"></figure></div><p class="bm-lbl">Email design</p><div class="bm-row bm-em"><figure class="bm-card"><img src="sp-email-1.jpg" alt="Wellness spa email design: welcome" width="720" height="1200" loading="lazy"></figure><figure class="bm-card"><img src="sp-email-2.jpg" alt="Wellness spa email design: new ritual" width="720" height="1200" loading="lazy"></figure><figure class="bm-card"><img src="sp-email-3.jpg" alt="Wellness spa email design: first visit guide" width="720" height="1200" loading="lazy"></figure><figure class="bm-card"><img src="sp-email-4.jpg" alt="Wellness spa email design: seasonal" width="720" height="1200" loading="lazy"></figure></div></section>
 
                 <section class="wk-duo" aria-label="More featured work">
                     <article class="wk-col">
@@ -2727,7 +2820,7 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
                                 </div>
                             </article>
                         </div>
-                        <div class="mx-row"><a href="#" onclick="switchTab(null, 'tab-retainers'); return false;" class="sx-cta">See partnership options</a><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sv-more mx-link">See our work</a></div>
+                        <div class="mx-row"><a href="#" onclick="goSec('tab-consult','cs-partner'); return false;" class="sx-cta">See partnership options</a><a href="#" onclick="switchTab(null, 'tab-selected-work'); return false;" class="sv-more mx-link">See our work</a></div>
                     </div>
                 </section>
 
@@ -2782,10 +2875,11 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
                         <p class="sx-tag"><i></i>Ready when you are</p>
                         <h2 class="mx-h2">Turn more of your ad spend <span>into revenue.</span></h2>
                         <p class="mx-lead">Tell us what is working, what is not, and where you want to be next quarter. We will bring the plan.</p>
-                        <div class="mx-row"><a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-cta">Book a strategy call</a><a href="#" onclick="switchTab(null, 'tab-retainers'); return false;" class="sv-more mx-link">See partnerships</a></div>
+                        <div class="mx-row"><a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-cta">Book a strategy call</a><a href="#" onclick="goSec('tab-consult','cs-partner'); return false;" class="sv-more mx-link">See partnerships</a></div>
                     </div>
                 </section>
-                <section class="cr-sec" aria-label="Projects and next steps">
+                <section class="wb-promo" aria-label="Free AI webinar"><div class="wb-promo-in"><div><p class="sx-tag"><i></i>Free webinar &middot; Jan 28 &middot; 5&ndash;6 PM CT</p><h2>Implementing AI in your business.<br><em>Live and free.</em></h2><p>Learn how to bring AI automations into your workflow, starting with marketing. Everyone is invited.</p></div><div class="wb-promo-cta"><a class="sx-cta" href="#webinars" onclick="goHash('webinars');return false;">Learn more</a></div></div></section>
+<section class="cr-sec" aria-label="Projects and next steps">
                     <style>
 .cr-rev{background:#242424;color:#fff;display:grid;align-items:center}
 .cr-rev:hover{transform:none;box-shadow:none}
@@ -2854,7 +2948,7 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
                             <li><b>Email marketing:</b> Klaviyo flows and weekly newsletters, custom audience segmentation and revenue attribution reporting.</li>
                             <li><b>Landing pages &amp; web:</b> Shopify and WordPress builds, a landing page for every campaign, and ongoing site management and audits.</li>
                         </ul>
-                        <div class="sv-actions"><a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-cta">Book a strategy call</a><a href="#" onclick="switchTab(null, 'tab-retainers'); return false;" class="sv-more">See partnerships &rarr;</a></div>
+                        <div class="sv-actions"><a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-cta">Book a strategy call</a><a href="#" onclick="goSec('tab-consult','cs-partner'); return false;" class="sv-more">See partnerships &rarr;</a></div>
                     </div>
                     <div class="sv-logo">SR Studios</div>
                 </section>
@@ -2892,6 +2986,7 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
                         <div class="sv-actions"><a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="sx-cta">Book a strategy call</a></div>
                     </div>
                 </section>
+<section class="bm-sec bm-pink" aria-label="Skincare emails and carousel ads"><div class="bm-head"><p class="sx-tag"><i></i>Email &amp; paid social</p><h2 class="bm-h2">Emails and carousel ads <em>for a DTC skincare brand.</em></h2><p class="bm-sub">A product launch, welcome, bestsellers and win-back email, plus a five-slide carousel ad, all in one brand voice.</p></div><p class="bm-lbl">Email design</p><div class="bm-row bm-em"><figure class="bm-card"><img src="sk-email-1.jpg" alt="DTC skincare email design: product launch" width="720" height="1200" loading="lazy"></figure><figure class="bm-card"><img src="sk-email-2.jpg" alt="DTC skincare email design: welcome series" width="720" height="1200" loading="lazy"></figure><figure class="bm-card"><img src="sk-email-3.jpg" alt="DTC skincare email design: bestsellers" width="720" height="1200" loading="lazy"></figure><figure class="bm-card"><img src="sk-email-4.jpg" alt="DTC skincare email design: win-back" width="720" height="1200" loading="lazy"></figure></div><p class="bm-lbl">Carousel ad &middot; 5 slides</p><div class="bm-row bm-ad"><figure class="bm-card"><img src="sk-ad-1.jpg" alt="DTC skincare carousel ad, slide 1 of 5: hook" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sk-ad-2.jpg" alt="DTC skincare carousel ad, slide 2 of 5: hero product" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sk-ad-3.jpg" alt="DTC skincare carousel ad, slide 3 of 5: glow" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sk-ad-4.jpg" alt="DTC skincare carousel ad, slide 4 of 5: the ritual" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sk-ad-5.jpg" alt="DTC skincare carousel ad, slide 5 of 5: call to action" width="1080" height="1080" loading="lazy"></figure></div></section>
 
                 <section class="ph-slide ph-b">
                     <div class="ph-copy">
@@ -2902,6 +2997,7 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
                     </div>
                     <div class="rz-shot ph-shot" role="img" aria-label="Scrolling preview of the wellness spa website homepage design"><div class="rz-bar"><i></i><i></i><i></i></div><div class="rz-view"><img src="spa-homepage.jpg" alt="wellness spa website homepage design mock-up"></div></div>
                 </section>
+<section class="bm-sec bm-dark" aria-label="Wellness spa emails and carousel ads"><div class="bm-head"><p class="sx-tag"><i></i>Email &amp; paid social</p><h2 class="bm-h2">Emails and carousel ads <em>for a wellness spa.</em></h2><p class="bm-sub">A welcome, new-ritual, first-visit and seasonal email, plus a five-slide carousel ad, designed around one goal: booked rituals.</p></div><p class="bm-lbl">Carousel ad &middot; 5 slides</p><div class="bm-row bm-ad"><figure class="bm-card"><img src="sp-ad-1.jpg" alt="Wellness spa carousel ad, slide 1 of 5: hook" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sp-ad-2.jpg" alt="Wellness spa carousel ad, slide 2 of 5: the brand promise" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sp-ad-3.jpg" alt="Wellness spa carousel ad, slide 3 of 5: the four rooms" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sp-ad-4.jpg" alt="Wellness spa carousel ad, slide 4 of 5: the experience" width="1080" height="1080" loading="lazy"></figure><figure class="bm-card"><img src="sp-ad-5.jpg" alt="Wellness spa carousel ad, slide 5 of 5: call to action" width="1080" height="1080" loading="lazy"></figure></div><p class="bm-lbl">Email design</p><div class="bm-row bm-em"><figure class="bm-card"><img src="sp-email-1.jpg" alt="Wellness spa email design: welcome" width="720" height="1200" loading="lazy"></figure><figure class="bm-card"><img src="sp-email-2.jpg" alt="Wellness spa email design: new ritual" width="720" height="1200" loading="lazy"></figure><figure class="bm-card"><img src="sp-email-3.jpg" alt="Wellness spa email design: first visit guide" width="720" height="1200" loading="lazy"></figure><figure class="bm-card"><img src="sp-email-4.jpg" alt="Wellness spa email design: seasonal" width="720" height="1200" loading="lazy"></figure></div></section>
 
                 <section class="sx-duo">
                     <p class="sx-tag"><i></i>Featured work</p>
@@ -2916,57 +3012,6 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
             </div>
 
             <!-- TAB: PARTNERSHIP RETAINERS -->
-            <div id="tab-retainers" class="tab-panel">
-                <section class="sx-hero sx-hero--page sx-hero--p"><div class="sx-copy">
-                    <p class="sx-tag sx-tag--light">Partnerships</p>
-                    <h1>Full management for your growth engine.</h1>
-                    <p>Three core services, fully managed by one execution partner. Every partnership starts with a conversation about your goals.</p>
-                    <a class="sx-cta" href="#" onclick="switchTab(null, 'tab-contact'); return false;">Book a strategy call</a>
-                </div></section>
-                <section class="v2-marquee h6-ticker" aria-label="Client reviews and industries">
-                    <div class="v2-track"><span class="tk-ind">Logistics &amp; 3PL</span><span class="tk-ind">Supplements</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was fast and responsive.&rdquo; <b>Lending Services</b></span><span class="tk-ind">Fitness &amp; dance</span><span class="tk-ind">Aerospace manufacturing</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was direct, the work was quick.&rdquo; <b>DTC supplement brand</b></span><span class="tk-ind">Emergency management</span><span class="tk-ind">DTC e-commerce</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;She asked the right questions and was willing to do the work.&rdquo; <b>DTC dance class</b></span><span class="tk-ind">Creator economy</span><span class="tk-ind">Lending services</span><span class="tk-ind">Logistics &amp; 3PL</span><span class="tk-ind">Supplements</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was fast and responsive.&rdquo; <b>Lending Services</b></span><span class="tk-ind">Fitness &amp; dance</span><span class="tk-ind">Aerospace manufacturing</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;Communication was direct, the work was quick.&rdquo; <b>DTC supplement brand</b></span><span class="tk-ind">Emergency management</span><span class="tk-ind">DTC e-commerce</span><span class="tk-rev"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&ldquo;She asked the right questions and was willing to do the work.&rdquo; <b>DTC dance class</b></span><span class="tk-ind">Creator economy</span><span class="tk-ind">Lending services</span></div>
-                </section>
-
-                <section class="w-section" style="padding-top:2rem">
-                    <div class="cs-grid cs-grid--3">
-                        <article class="cs-card rt-card cs-feat">
-                            <span class="cs-flag">Core offer</span>
-                            <span class="cs-tag">Paid &amp; Performance</span>
-                            <h3>Paid Ads &amp; Performance Marketing</h3>
-                            <p class="cs-blurb">Full management of your paid media, built around revenue.</p>
-                            <ul><li>Paid advertising: full management of Google, Meta, Pinterest and Bing, with 1-2 new campaigns weekly</li><li>4-5 new ad creative variations weekly</li><li>Reporting: weekly ROAS tracking and revenue attribution report</li><li>Weekly asynchronous updates and meeting blocks</li></ul>
-                            <a class="cs-btn" href="#" onclick="switchTab(null, 'tab-contact'); return false;">Book a strategy call</a>
-                        </article><article class="cs-card rt-card">
-                            
-                            <span class="cs-tag">Email</span>
-                            <h3>Email Marketing Management</h3>
-                            <p class="cs-blurb">Campaigns and lifecycle flows, fully managed.</p>
-                            <ul><li>Email retention: 1-2 weekly newsletters and campaigns</li><li>Klaviyo flows built and optimized</li><li>Custom audience segmentation</li><li>Revenue attribution reporting</li><li>Bi-weekly asynchronous updates via Loom and email</li></ul>
-                            <a class="cs-btn" href="#" onclick="switchTab(null, 'tab-contact'); return false;">Book a strategy call</a>
-                        </article><article class="cs-card rt-card">
-                            
-                            <span class="cs-tag">Landing Pages &amp; Web</span>
-                            <h3>Landing Page &amp; Web Management</h3>
-                            <p class="cs-blurb">Pages built to convert your ad and email traffic.</p>
-                            <ul><li>Landing pages built for each campaign and offer</li><li>Shopify and WordPress builds and ongoing management</li><li>Site audits and conversion improvements</li><li>Pages built to match your ads and email</li></ul>
-                            <a class="cs-btn" href="#" onclick="switchTab(null, 'tab-contact'); return false;">Book a strategy call</a>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="w-section">
-                    <div class="q4">
-                        <span class="q4-pill">Not ready for a retainer?</span>
-                        <h2>Start with a <span class="script-accent">strategy session</span></h2>
-                        <p>Get a clear plan for your ads, email and landing pages. Sessions start at $149, and the fee is credited toward your first month's retainer if you sign.</p>
-                        <div class="q4-cta">
-                            <a href="#" onclick="switchTab(null, 'tab-consult'); return false;" class="q4-btn">See the sessions</a>
-                            <a href="#" onclick="switchTab(null, 'tab-contact'); return false;" class="q4-ghost">Ask a question</a>
-                        </div>
-                    </div>
-                </section>
-            </div>
-
             <!-- TAB: STRATEGY SESSIONS -->
             <div id="tab-consult" class="tab-panel">
                 <section class="sx-hero sx-hero--page sx-hero--s"><div class="sx-copy">
@@ -2974,7 +3019,7 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
                     <p>Find what is costing you sales, and leave with the framework, campaign plan and playbook to scale your ads, email and landing pages next quarter. We do the thinking. You get the plan.</p>
                     <div class="cs-cta-row">
                         <a class="sx-cta" href="#cs-paid">Choose your session</a>
-                        <a class="sv-more" href="#" onclick="switchTab(null, 'tab-contact'); return false;">Not sure? Ask a question</a>
+                        <a class="sv-more" href="#cs-partner" onclick="goSec('tab-consult','cs-partner'); return false;">See partnerships</a><a class="sv-more" href="#" onclick="switchTab(null, 'tab-contact'); return false;">Not sure? Ask a question</a>
                     </div>
                     <ul class="cs-proof"><li>Meta, Google, Pinterest and Bing ads</li><li>Klaviyo email and lifecycle</li><li>Landing pages on Shopify and WordPress</li></ul>
                     <p class="cs-credit"><b>&#10003;</b> Sign a retainer and your session fee comes off your first month.</p>
@@ -3032,10 +3077,43 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
                     <div class="cs-steps"><div class="cs-step"><i>1</i><h3>Book</h3><p>Pick your session and reserve a time. Tell us a little about your brand ahead of time.</p></div><div class="cs-step"><i>2</i><h3>Discovery</h3><p>We learn what you offer, what you need and where it hurts, and I look through your accounts myself.</p></div><div class="cs-step"><i>3</i><h3>Strategy</h3><p>We meet again to walk through your strategy, framework and playbook so you can start implementing.</p></div></div>
                 </section>
 
+                <section class="w-section cs-partner" id="cs-partner" style="padding-top:3rem">
+                    <p class="sx-tag">Partnerships</p>
+                    <h2>Ready for <span class="script-accent">full management?</span></h2>
+                    <p class="cs-lead">Three core services, fully managed by one execution partner. Every partnership starts with a conversation about your goals.</p>
+                </section>
+                <section class="w-section" style="padding-top:2rem">
+                    <div class="cs-grid cs-grid--3">
+                        <article class="cs-card rt-card cs-feat">
+                            <span class="cs-flag">Core offer</span>
+                            <span class="cs-tag">Paid &amp; Performance</span>
+                            <h3>Paid Ads &amp; Performance Marketing</h3>
+                            <p class="cs-blurb">Full management of your paid media, built around revenue.</p>
+                            <ul><li>Paid advertising: full management of Google, Meta, Pinterest and Bing, with 1-2 new campaigns weekly</li><li>4-5 new ad creative variations weekly</li><li>Reporting: weekly ROAS tracking and revenue attribution report</li><li>Weekly asynchronous updates and meeting blocks</li></ul>
+                            <a class="cs-btn" href="#" onclick="switchTab(null, 'tab-contact'); return false;">Book a strategy call</a>
+                        </article><article class="cs-card rt-card">
+                            
+                            <span class="cs-tag">Email</span>
+                            <h3>Email Marketing Management</h3>
+                            <p class="cs-blurb">Campaigns and lifecycle flows, fully managed.</p>
+                            <ul><li>Email retention: 1-2 weekly newsletters and campaigns</li><li>Klaviyo flows built and optimized</li><li>Custom audience segmentation</li><li>Revenue attribution reporting</li><li>Bi-weekly asynchronous updates via Loom and email</li></ul>
+                            <a class="cs-btn" href="#" onclick="switchTab(null, 'tab-contact'); return false;">Book a strategy call</a>
+                        </article><article class="cs-card rt-card">
+                            
+                            <span class="cs-tag">Landing Pages &amp; Web</span>
+                            <h3>Landing Page &amp; Web Management</h3>
+                            <p class="cs-blurb">Pages built to convert your ad and email traffic.</p>
+                            <ul><li>Landing pages built for each campaign and offer</li><li>Shopify and WordPress builds and ongoing management</li><li>Site audits and conversion improvements</li><li>Pages built to match your ads and email</li></ul>
+                            <a class="cs-btn" href="#" onclick="switchTab(null, 'tab-contact'); return false;">Book a strategy call</a>
+                        </article>
+                    </div>
+                </section>
+
+                
                 <section class="w-section">
                     <p class="sx-tag">Questions</p>
                     <h2>Good to <span class="script-accent">know</span></h2>
-                    <div class="cs-faq"><details><summary>What do I need to bring?</summary><p>Access to your ad accounts, email platform and website (view-only is fine), plus any brand assets you already have.</p></details><details><summary>Is this only for new clients?</summary><p>No. Brands with an existing team, other agencies or in-house marketers use these sessions for a second opinion and a plan for the next quarter.</p></details><details><summary>Which session should I pick?</summary><p>If you want a quick read on where you stand, start with the Strategy Call. If you want a full plan and playbook for the quarter, choose Strategy + Playbook. Not sure? Send us a message and we will recommend one.</p></details><details><summary>When can I start?</summary><p>We are booking Q1 2027 strategy plans now. Reach out and we will schedule your first meeting.</p></details></div>
+                    <div class="cs-faq"><details><summary>What do I need to bring?</summary><p>Access to your ad accounts, email platform and website (view-only is fine), plus any brand assets you already have.</p></details><details><summary>Is this only for new clients?</summary><p>No. Brands with an existing team, other agencies or in-house marketers use these sessions for a second opinion and a plan for the next quarter.</p></details><details><summary>Which session should I pick?</summary><p>If you want a quick read on where you stand, start with the Strategy Call. If you want a full plan and playbook for the quarter, choose Strategy + Playbook. Not sure? Send us a message and we will recommend one.</p></details><details><summary>What is the difference between a session and a partnership?</summary><p>A strategy session gives you a plan to run yourself or with your team. A partnership means we run the work for you, month to month. Many clients start with a session and move into a partnership, and the session fee is credited toward your first month.</p></details><details><summary>When can I start?</summary><p>We are booking Q1 2027 strategy plans now. Reach out and we will schedule your first meeting.</p></details></div>
                 </section>
 
                 <section class="w-section">
@@ -3053,7 +3131,103 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
                 <!-- EDITORIAL FOOTER NAVIGATION -->
             </div>
 
-<div id="tab-privacy" class="tab-panel">
+<div id="tab-webinars" class="tab-panel">
+                <section class="sx-hero sx-hero--page sx-hero--w" aria-label="Free AI webinar">
+                    <div class="wb-hero-in">
+                        <div class="sx-copy">
+                            <p class="sx-tag sx-tag--light">Free webinar series</p>
+                            <h1>Put AI to work in your <span>business.</span></h1>
+                            <p>Live, practical sessions on bringing AI automations into your workflow. We start with marketing, then take it to every corner of your business.</p>
+                            <div class="cs-cta-row">
+                                <a class="sx-cta" href="#wb-invite" onclick="goSec('tab-webinars','wb-invite'); return false;">Request your invite</a>
+                                <a class="sv-more" href="#wb-learn" onclick="goSec('tab-webinars','wb-learn'); return false;">See what to expect</a>
+                            </div>
+                            <ul class="cs-proof"><li>Free for everyone</li><li>Business owners, founders &amp; students</li><li>Every industry</li></ul>
+                        </div>
+                        <aside class="wb-ticket" aria-label="First session">
+                            <p class="wb-t-lbl">First session</p>
+                            <p class="wb-t-date">Jan <b>28</b></p>
+                            <p class="wb-t-day">Thursday, 2027</p>
+                            <p class="wb-t-time">5:00 &ndash; 6:00 PM CT</p>
+                            <p class="wb-t-note">Free to join &middot; Invite by request</p>
+                            <p class="wb-t-fine">Final details and your registration link are coming soon.</p>
+                        </aside>
+                    </div>
+                </section>
+
+                <section class="wb-sec wb-light" id="wb-learn">
+                    <div class="wb-in">
+                        <p class="sx-tag"><i></i>The overview</p>
+                        <h2 class="wb-h2">Practical AI, <em>no jargon.</em></h2>
+                        <p class="wb-lead">We will walk through how to bring AI automations into the way you already work. The agenda is being finalized, and this is the shape of it.</p>
+                        <div class="wb-cards">
+                            <article class="wb-card"><span>01</span><h3>Spot what to automate</h3><p>Find the repetitive work in your week that AI can take off your plate.</p></article>
+                            <article class="wb-card"><span>02</span><h3>Build simple automations</h3><p>Connect the tools you already use so routine tasks run on their own.</p></article>
+                            <article class="wb-card"><span>03</span><h3>AI for marketing</h3><p>Content, email, ads and reporting workflows that save hours and stay on brand.</p></article>
+                            <article class="wb-card"><span>04</span><h3>Beyond marketing</h3><p>Sales, support, operations and admin: ideas that work in any industry.</p></article>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="wb-sec wb-dark">
+                    <div class="wb-in">
+                        <p class="sx-tag"><i></i>Everyone is invited</p>
+                        <h2 class="wb-h2">Built for anyone <em>who wants to learn.</em></h2>
+                        <div class="wb-cards wb-who">
+                            <article class="wb-card"><h3>Business owners</h3><p>Save time and do more with the team you already have.</p></article>
+                            <article class="wb-card"><h3>Founders</h3><p>Move faster and build lean systems from day one.</p></article>
+                            <article class="wb-card"><h3>Students</h3><p>Build practical skills for the work ahead.</p></article>
+                            <article class="wb-card"><h3>Everyone else</h3><p>Curious about AI? You are welcome here, whatever your background.</p></article>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="wb-sec wb-light">
+                    <div class="wb-in">
+                        <p class="sx-tag"><i></i>How to join</p>
+                        <h2 class="wb-h2">Three simple <em>steps.</em></h2>
+                        <ol class="wb-steps">
+                            <li><b>1</b><h3>Request your invite</h3><p>Send us a quick note. It is free for everyone.</p></li>
+                            <li><b>2</b><h3>Get the details</h3><p>We reply with your official invite and registration link once details are final.</p></li>
+                            <li><b>3</b><h3>Join live</h3><p>Join us on January 28 at 5 PM CT.</p></li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="wb-sec wb-dark wb-invite" id="wb-invite">
+                    <div class="wb-in wb-split">
+                        <div>
+                            <p class="sx-tag"><i></i>Free to join</p>
+                            <h2 class="wb-h2">Request your <em>invite.</em></h2>
+                            <p class="wb-lead">Tell us a little about you and we will send your official invite and registration link as soon as details are final.</p>
+                            <p class="wb-direct">Prefer to write directly? <a href="mailto:admin@srstudiosla.com">admin@srstudiosla.com</a></p>
+                        </div>
+                        <form class="wb-form" id="webinarForm" onsubmit="return submitWebinar(event)">
+                            <label>Your name<input type="text" name="name" required autocomplete="name"></label>
+                            <label>Email<input type="email" name="email" required autocomplete="email"></label>
+                            <label>I am a<select name="role"><option>Business owner</option><option>Founder</option><option>Student</option><option>Marketer</option><option>Something else</option></select></label>
+                            <label class="wb-check"><input type="checkbox" required> <span>I agree to the <a href="#privacy" onclick="goHash('privacy');return false;">Privacy Policy</a> and understand SR Studios will use these details to respond to my request.</span></label>
+                            <button type="submit" class="sx-cta">Request my invite</button>
+                            <p class="wb-fine">This opens your email app with your details filled in. Nothing is sent until you send it.</p>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="w-section" style="padding-top:3rem">
+                    <p class="sx-tag">Questions</p>
+                    <h2>Good to <span class="script-accent">know</span></h2>
+                    <div class="cs-faq">
+                        <details><summary>Is it really free?</summary><p>Yes. The webinar is free to join for everyone. Contact us for an official invite.</p></details>
+                        <details><summary>Do I need to be technical?</summary><p>No. The session is built for business owners, founders and students at every level, and no coding is required.</p></details>
+                        <details><summary>Is it only about marketing?</summary><p>We start with marketing, since that is our world. The ideas carry over to any industry and any role.</p></details>
+                        <details><summary>When will I get the registration link?</summary><p>We are finalizing the details now. Request an invite and we will send the official invitation and link as soon as they are ready.</p></details>
+                        <details><summary>What time is it?</summary><p>The first session is Thursday, January 28, from 5:00 to 6:00 PM Central Time (CT).</p></details>
+                        <details><summary>Will there be more webinars?</summary><p>This is the first session in a series. Reach out and we will let you know about upcoming sessions.</p></details>
+                    </div>
+                </section>
+            </div>
+
+            <div id="tab-privacy" class="tab-panel">
                 <section class="v2-hero" style="padding-bottom:1rem">
                     <p class="v2-eyebrow">Legal</p>
                     <h1>Privacy <span class="script-accent">Policy</span></h1>
@@ -3142,18 +3316,19 @@ body:has(#tab-selected-work.active) .pf-bar{display:block!important}
             <div class="sx-foot-top">
                 <a class="sx-foot-logo" href="#home" onclick="goHash('home');return false;" aria-label="SR Studios home">SR Studios</a>
                 <nav class="sx-foot-col" aria-label="Services"><h5>Services</h5>
-                    <a href="#retainers" onclick="goHash('retainers');return false;">Paid ads</a>
-                    <a href="#retainers" onclick="goHash('retainers');return false;">Email marketing</a>
-                    <a href="#retainers" onclick="goHash('retainers');return false;">Landing pages &amp; web</a>
-                    <a href="#retainers" onclick="goHash('retainers');return false;">Partnerships</a>
+                    <a href="#sessions" onclick="goHash('sessions');return false;">Paid ads</a>
+                    <a href="#sessions" onclick="goHash('sessions');return false;">Email marketing</a>
+                    <a href="#sessions" onclick="goHash('sessions');return false;">Landing pages &amp; web</a>
+                    <a href="#partnerships" onclick="goHash('partnerships');return false;">Partnerships</a>
                 </nav>
                 <nav class="sx-foot-col" aria-label="Studio"><h5>Studio</h5>
                     <a href="#home" onclick="goHash('home');return false;">Home</a>
                     <a href="#about" onclick="goHash('about');return false;">About</a>
                     <a href="#work" onclick="goHash('work');return false;">Selected work</a>
+                    <a href="#webinars" onclick="goHash('webinars');return false;">Webinars</a>
                 </nav>
                 <nav class="sx-foot-col" aria-label="Contact"><h5>Contact</h5>
-                    <a href="#sessions" onclick="goHash('sessions');return false;">Strategy sessions</a>
+                    <a href="#sessions" onclick="goHash('sessions');return false;">Services</a>
                     <a href="#contact" onclick="goHash('contact');return false;">Contact us</a>
                     <a href="mailto:admin@srstudiosla.com">admin@srstudiosla.com</a>
                     <span>Los Angeles &amp; Austin</span>
@@ -3238,9 +3413,11 @@ function submitBooking(e){
 }
 </script>
 <script>
-var HASH_TABS={home:'tab-home',about:'tab-about',work:'tab-selected-work',retainers:'tab-retainers',sessions:'tab-consult',contact:'tab-contact',privacy:'tab-privacy',terms:'tab-terms'};
-function goHash(h){var t=HASH_TABS[h];if(!t)return;if(location.hash!=='#'+h){history.pushState(null,'','#'+h);}switchTab(null,t);}
-window.addEventListener('hashchange',function(){var t=HASH_TABS[location.hash.slice(1)];if(t)switchTab(null,t);});
+var HASH_TABS={home:'tab-home',about:'tab-about',work:'tab-selected-work',retainers:'tab-consult',partnerships:'tab-consult',services:'tab-consult',webinars:'tab-webinars',sessions:'tab-consult',contact:'tab-contact',privacy:'tab-privacy',terms:'tab-terms'};
+function goHash(h){var t=HASH_TABS[h];if(!t)return;if(location.hash!=='#'+h){history.pushState(null,'','#'+h);}switchTab(null,t);if(h==='partnerships')goSec(t,'cs-partner');}
+function submitWebinar(e){e.preventDefault();var f=document.getElementById('webinarForm'),d=new FormData(f);var subject='Webinar invite request: '+d.get('name');var body='Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nI am a: '+d.get('role')+'\n\nPlease send me an official invite to the Jan 28 webinar (5-6 PM CT).';window.location.href='mailto:admin@srstudiosla.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);return false;}
+function goSec(t,id){switchTab(null,t);setTimeout(function(){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});},140);}
+window.addEventListener('hashchange',function(){var h=location.hash.slice(1),t=HASH_TABS[h];if(t){switchTab(null,t);if(h==='partnerships')goSec(t,'cs-partner');}});
 document.addEventListener('DOMContentLoaded',function(){var t=HASH_TABS[location.hash.slice(1)];if(t)switchTab(null,t);});
 </script>
 <script>
